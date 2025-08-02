@@ -23,6 +23,7 @@ import { Footer } from "@/components/Footer";
 import { ServiceForm } from "@/components/ServiceForm";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { config } from "@/config/site-config";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const PickAndDrop = () => {
   useScrollToTop();
@@ -136,8 +137,18 @@ const PickAndDrop = () => {
       <Header onGetStarted={handleGetStarted} />
 
       {/* Hero Section */}
-      <section className="pt-24 pb-16 bg-gradient-to-br from-primary/5 via-background to-muted/20">
-        <div className="container mx-auto px-6">
+      <section className="relative pt-24 pb-16 overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src={heroBg}
+            alt="Tech repair workshop"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-primary/20" />
+        </div>
+
+        <div className="relative z-10 container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
