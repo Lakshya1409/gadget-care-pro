@@ -22,6 +22,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ServiceForm } from "@/components/ServiceForm";
+import { HeroSection } from "@/components/HeroSection";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { config } from "@/config/site-config";
 import heroBg from "@/assets/door-to-door.jpg";
@@ -143,67 +144,41 @@ const PickAndDrop = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header onGetStarted={handleGetStarted} />
-
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-16 overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt="Tech repair workshop"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-primary/20" />
-        </div>
-
-        <div className="relative z-10 container mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-center max-w-4xl mx-auto"
+      <HeroSection
+        badge="Pick and Drop Service"
+        title="We Come to"
+        subtitle="You!"
+        description="Can't make it to our shop? No problem! Our convenient pick and drop service brings professional tech repair right to your doorstep. Save time and hassle with our mobile repair solution."
+        backgroundImage={heroBg}
+      >
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button
+            onClick={handleGetStarted}
+            className="btn-hero text-base px-8 py-3"
           >
-            <Badge variant="secondary" className="mb-6">
-              Pick and Drop Service
-            </Badge>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              We Come to <span className="text-gradient">You!</span>
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Can't make it to our shop? No problem! Our convenient pick and
-              drop service brings professional tech repair right to your
-              doorstep. Save time and hassle with our mobile repair solution.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                onClick={handleGetStarted}
-                className="btn-hero text-base px-8 py-3"
-              >
-                Book Pick and Drop Service
-              </Button>
-              <Button
-                variant="outline"
-                className="text-base px-8 py-3"
-                onClick={() => {
-                  const serviceAreasSection =
-                    document.getElementById("service-areas");
-                  if (serviceAreasSection) {
-                    const headerHeight = 80; // Approximate header height
-                    const elementPosition =
-                      serviceAreasSection.offsetTop - headerHeight;
-                    window.scrollTo({
-                      top: elementPosition,
-                      behavior: "smooth",
-                    });
-                  }
-                }}
-              >
-                View Service Areas
-              </Button>
-            </div>
-          </motion.div>
+            Book Pick and Drop Service
+          </Button>
+          <Button
+            variant="outline"
+            className="text-base px-8 py-3"
+            onClick={() => {
+              const serviceAreasSection =
+                document.getElementById("service-areas");
+              if (serviceAreasSection) {
+                const headerHeight = 80; // Approximate header height
+                const elementPosition =
+                  serviceAreasSection.offsetTop - headerHeight;
+                window.scrollTo({
+                  top: elementPosition,
+                  behavior: "smooth",
+                });
+              }
+            }}
+          >
+            View Service Areas
+          </Button>
         </div>
-      </section>
+      </HeroSection>
 
       {/* Service Features */}
       <section className="py-16">

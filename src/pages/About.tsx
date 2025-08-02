@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Award, Users, Clock, Shield, Wrench, Zap } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { HeroSection } from "@/components/HeroSection";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { config } from "@/config/site-config";
 import { useNavigate } from "react-router-dom";
@@ -76,40 +77,13 @@ const About = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header onGetStarted={handleGetStarted} />
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-16 overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt="Tech repair workshop"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-primary/20" />
-        </div>
-
-        <div className="relative z-10 container mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <Badge variant="secondary" className="mb-6">
-              About {config.site.name}
-            </Badge>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Trusted Tech Repair
-              <span className="text-gradient block">Experts Since 2014</span>
-            </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              We've been serving the community with professional, reliable tech
-              repair services for over a decade. Our mission is simple: get your
-              devices working perfectly, fast.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <HeroSection
+        badge={`About ${config.site.name}`}
+        title="Trusted Tech Repair"
+        subtitle="Experts Since 2014"
+        description="We've been serving the community with professional, reliable tech repair services for over a decade. Our mission is simple: get your devices working perfectly, fast."
+        backgroundImage={heroBg}
+      />
 
       {/* Stats Section */}
       <section className="py-16 bg-muted/30">

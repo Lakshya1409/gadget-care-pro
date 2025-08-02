@@ -25,6 +25,7 @@ import tabletRepairImg from "@/assets/tablet-repair.jpg";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ServiceForm } from "@/components/ServiceForm";
+import { HeroSection } from "@/components/HeroSection";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { config } from "@/config/site-config";
 import heroBg from "@/assets/service-hero.jpg";
@@ -161,48 +162,21 @@ const Services = () => {
   return (
     <div className="min-h-screen bg-background">
       <Header onGetStarted={handleGetStarted} />
-
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-16 overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroBg}
-            alt="Tech repair workshop"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-primary/20" />
-        </div>
-
-        <div className="relative z-10 container mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <Badge variant="secondary" className="mb-6">
-              Our Services
-            </Badge>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Professional Tech
-              <span className="text-gradient block">Repair Services</span>
-            </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
-              From laptops to smartphones, we provide expert repair services
-              with convenience. Including our popular pick and drop service for
-              maximum ease.
-            </p>
-            <Button
-              onClick={handleGetStarted}
-              size="lg"
-              className="bg-gradient-primary text-white px-8 py-3 rounded-lg font-medium hover:shadow-glow transition-all duration-300"
-            >
-              Book Your Repair
-            </Button>
-          </motion.div>
-        </div>
-      </section>
+      <HeroSection
+        badge="Our Services"
+        title="Professional Tech"
+        subtitle="Repair Services"
+        description="From laptops to smartphones, we provide expert repair services with convenience. Including our popular pick and drop service for maximum ease."
+        backgroundImage={heroBg}
+      >
+        <Button
+          onClick={handleGetStarted}
+          size="lg"
+          className="bg-gradient-primary text-white px-8 py-3 rounded-lg font-medium hover:shadow-glow transition-all duration-300"
+        >
+          Book Your Repair
+        </Button>
+      </HeroSection>
 
       {/* Main Services */}
       <section className="py-16">
