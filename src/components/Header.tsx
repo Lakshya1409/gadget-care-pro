@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Mail } from "lucide-react";
+import { config } from "@/config/site-config";
+import logo from "@/assets/site-logo.jpg";
 
 interface HeaderProps {
   onGetStarted: () => void;
@@ -35,10 +37,10 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "bg-background/95 backdrop-blur-md shadow-card border-b border-border/50" 
-          : "bg-transparent"
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-background/95 backdrop-blur-md shadow-card border-b border-border/50"
+          : "bg-background/80 backdrop-blur-sm"
       }`}
     >
       <div className="container mx-auto px-6">
@@ -49,58 +51,67 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               whileHover={{ scale: 1.05 }}
               className="flex items-center gap-3"
             >
-              <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-lg">T</span>
-              </div>
-              <span className="text-xl font-bold">
-                Tech<span className="text-gradient">Fix Pro</span>
+              <img src={logo} alt={config.site.name} className="h-12 w-auto" />
+              <span className="text-xl font-bold text-foreground">
+                {config.site.name}
               </span>
             </motion.div>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
-            <Link 
+            <Link
               to="/about"
               className={`font-medium transition-colors ${
-                location.pathname === '/about' 
-                  ? 'text-primary' 
-                  : 'text-foreground hover:text-primary'
+                location.pathname === "/about"
+                  ? "text-primary"
+                  : "text-foreground hover:text-primary"
               }`}
             >
               About
             </Link>
-            <button 
-              onClick={() => scrollToSection("services")}
-              className="text-foreground hover:text-primary transition-colors font-medium"
-            >
-              Services
-            </button>
-            <Link 
-              to="/contact"
+            <Link
+              to="/services"
               className={`font-medium transition-colors ${
-                location.pathname === '/contact' 
-                  ? 'text-primary' 
-                  : 'text-foreground hover:text-primary'
+                location.pathname === "/services"
+                  ? "text-primary"
+                  : "text-foreground hover:text-primary"
               }`}
             >
-              Contact
+              Services
             </Link>
-            <button 
-              onClick={() => scrollToSection("service-form")}
+            <Link
+              to="/pick-and-drop"
+              className={`font-medium transition-colors ${
+                location.pathname === "/pick-and-drop"
+                  ? "text-primary"
+                  : "text-foreground hover:text-primary"
+              }`}
+            >
+              Pick and Drop
+            </Link>
+
+            <button
+              onClick={onGetStarted}
               className="text-foreground hover:text-primary transition-colors font-medium"
             >
               Get Quote
             </button>
             <div className="flex items-center gap-6 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
+              <a
+                href={`tel:${config.contact.phone}`}
+                className="flex items-center gap-2 hover:text-primary transition-colors"
+              >
                 <Phone className="w-4 h-4" />
-                <span>(555) 123-TECH</span>
-              </div>
-              <div className="flex items-center gap-2">
+                <span>{config.contact.phone}</span>
+              </a>
+              <a
+                href={`mailto:${config.contact.email}`}
+                className="flex items-center gap-2 hover:text-primary transition-colors"
+              >
                 <Mail className="w-4 h-4" />
-                <span>repair@techfixpro.com</span>
-              </div>
+                <span>{config.contact.email}</span>
+              </a>
             </div>
           </nav>
 
@@ -136,50 +147,65 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
             className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-md"
           >
             <div className="py-6 space-y-4">
-              <Link 
+              <Link
                 to="/about"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`block w-full text-left py-2 font-medium transition-colors ${
-                  location.pathname === '/about' 
-                    ? 'text-primary' 
-                    : 'text-foreground hover:text-primary'
+                  location.pathname === "/about"
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
                 }`}
               >
                 About
               </Link>
-              <button 
-                onClick={() => scrollToSection("services")}
-                className="block w-full text-left py-2 text-foreground hover:text-primary transition-colors font-medium"
-              >
-                Services
-              </button>
-              <Link 
-                to="/contact"
+              <Link
+                to="/services"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`block w-full text-left py-2 font-medium transition-colors ${
-                  location.pathname === '/contact' 
-                    ? 'text-primary' 
-                    : 'text-foreground hover:text-primary'
+                  location.pathname === "/services"
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
                 }`}
               >
-                Contact
+                Services
               </Link>
-              <button 
-                onClick={() => scrollToSection("service-form")}
+              <Link
+                to="/pick-and-drop"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block w-full text-left py-2 font-medium transition-colors ${
+                  location.pathname === "/pick-and-drop"
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
+                }`}
+              >
+                Pick and Drop
+              </Link>
+
+              <button
+                onClick={() => {
+                  onGetStarted();
+                  setIsMobileMenuOpen(false);
+                }}
                 className="block w-full text-left py-2 text-foreground hover:text-primary transition-colors font-medium"
               >
                 Get Quote
               </button>
-              
+
               <div className="space-y-2 pt-4 border-t border-border/30">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <a
+                  href={`tel:${config.contact.phone}`}
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
                   <Phone className="w-4 h-4" />
-                  <span>(555) 123-TECH</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span>{config.contact.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${config.contact.email}`}
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
                   <Mail className="w-4 h-4" />
-                  <span>repair@techfixpro.com</span>
-                </div>
+                  <span>{config.contact.email}</span>
+                </a>
               </div>
 
               <Button

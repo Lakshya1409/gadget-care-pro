@@ -1,0 +1,127 @@
+{
+  "site": {
+    "name": "Click All Done",
+    "tagline": "Professional Device Repair Services",
+    "description": "Expert repair services for laptops, mobile phones, tablets, and other electronic devices with pick and drop service available."
+  },
+  "contact": {
+    "phone": "+91 7009270436",
+    "whatsapp": "+91 7009270436",
+    "email": "Clickalldoneindia@gmail.com",
+    "businessHours": {
+      "weekdays": "9:00 AM - 7:00 PM",
+      "saturday": "10:00 AM - 6:00 PM",
+      "sunday": "12:00 PM - 5:00 PM"
+    }
+  },
+  "services": {
+    "laptop": {
+      "name": "Laptop Repair",
+      "description": "Professional laptop repair services",
+      "image": "/src/assets/laptop-repair.jpg"
+    },
+    "mobile": {
+      "name": "Mobile Phone Repair",
+      "description": "Expert mobile phone repair services",
+      "image": "/src/assets/mobile-repair.jpg"
+    },
+    "tablet": {
+      "name": "Tablet Repair",
+      "description": "Reliable tablet repair services",
+      "image": "/src/assets/tablet-repair.jpg"
+    },
+    "pickAndDrop": {
+      "name": "Pick and Drop Service",
+      "description": "Convenient pick and drop repair service",
+      "highlighted": true
+    }
+  },
+  "social": {
+    "facebook": "https://facebook.com/clickalldone",
+    "instagram": "https://instagram.com/clickalldone",
+    "twitter": "https://twitter.com/clickalldone"
+  },
+  "email": {
+    "service": "gmail",
+    "from": "Clickalldoneindia@gmail.com",
+    "to": "Clickalldoneindia@gmail.com",
+    "subject": "New Service Request - {{deviceType}}"
+  },
+  "location": {
+    "name": "Click All Done",
+    "addresses": [
+      {
+        "name": "Kharar Center",
+        "address": "HLV film city road bhukhri, Kharar, Sahibzada Ajit Singh Nagar, Punjab 140301",
+        "coordinates": null,
+        "googleMapLink": "https://maps.google.com/?q=HLV+film+city+road+bhukhri+Kharar+Punjab"
+      },
+      {
+        "name": "Mohali Center",
+        "address": "72, Sarovar Path, Phase 7, Sector 61, Sahibzada Ajit Singh Nagar, Punjab 160062",
+        "coordinates": "30°42'14.7\"N 76°43'34.0\"E",
+        "googleMapLink": "https://maps.google.com/?q=30.704083,76.726111"
+      },
+      {
+        "name": "Chandigarh Center",
+        "address": "SCO 1004, Sector 22B, Sector 17, Chandigarh, 160022",
+        "coordinates": "30°43'43.9\"N 76°46'54.3\"E",
+        "googleMapLink": "https://maps.google.com/?q=30.728861,76.781750"
+      }
+    ],
+    "city": "Tricity",
+    "state": "Punjab & Chandigarh",
+    "pincode": "140301",
+    "googleMapLink": "https://maps.google.com/?q=Chandigarh+Mohali+Panchkula",
+    "serviceAreas": [
+      "Chandigarh",
+      "Mohali",
+      "Panchkula",
+      "Kharar",
+      "Zirakpur",
+      "Kurali"
+    ],
+    "tricityDescription": "Chandigarh, Mohali, and Panchkula are collectively known as the Tricity. This term refers to the three cities that form a cohesive urban area, sharing resources, infrastructure, and economic activities."
+  },
+  "business": {
+    "experience": {
+      "years": "25+",
+      "label": "Years Experience"
+    },
+    "warranty": {
+      "duration": "1-year",
+      "description": "All repairs backed by comprehensive warranty"
+    },
+    "rating": {
+      "score": "4.9",
+      "maxScore": "5",
+      "reviews": "2,500+",
+      "fullText": "4.9/5 from 2,500+ reviews"
+    },
+    "stats": {
+      "devicesRepaired": "15,000+",
+      "successRate": "99%",
+      "supportHours": "24/7"
+    },
+    "team": [
+      {
+        "name": "Rajesh Kumar",
+        "role": "Senior Technician",
+        "experience": "8 years experience",
+        "specialization": "Laptop & Desktop Repair"
+      },
+      {
+        "name": "Priya Sharma",
+        "role": "Mobile Specialist",
+        "experience": "6 years experience",
+        "specialization": "Smartphone & Tablet Repair"
+      },
+      {
+        "name": "Amit Patel",
+        "role": "Technical Lead",
+        "experience": "10 years experience",
+        "specialization": "Advanced Diagnostics & Data Recovery"
+      }
+    ]
+  }
+}
