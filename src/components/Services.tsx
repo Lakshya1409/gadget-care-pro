@@ -123,7 +123,7 @@ export const Services = ({
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
             >
-              <Card className="card-service group cursor-pointer h-full">
+              <Card className="card-service group cursor-pointer h-full flex flex-col">
                 <div className="relative overflow-hidden rounded-lg mb-6">
                   {service.image ? (
                     <img
@@ -142,24 +142,26 @@ export const Services = ({
                   </div>
                 </div>
 
-                <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {service.description}
-                </p>
+                <div className="flex-1 flex flex-col">
+                  <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    {service.description}
+                  </p>
 
-                <div className="space-y-3 mb-6">
-                  {service.features.map((feature) => (
-                    <div
-                      key={feature}
-                      className="flex items-center gap-2 text-sm"
-                    >
-                      <div className="w-2 h-2 bg-primary rounded-full" />
-                      <span>{feature}</span>
-                    </div>
-                  ))}
+                  <div className="space-y-3 mb-6 flex-1">
+                    {service.features.map((feature) => (
+                      <div
+                        key={feature}
+                        className="flex items-center gap-2 text-sm"
+                      >
+                        <div className="w-2 h-2 bg-primary rounded-full" />
+                        <span>{feature}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="flex items-center justify-end mt-auto">
+                <div className="flex items-center justify-end mt-6">
                   <Button
                     onClick={onBookService}
                     variant="outline"
