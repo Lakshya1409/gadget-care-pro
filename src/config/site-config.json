@@ -45,7 +45,12 @@
     "service": "gmail",
     "from": "Clickalldoneindia@gmail.com",
     "to": "Clickalldoneindia@gmail.com",
-    "subject": "New Service Request - {{deviceType}}"
+    "subject": "New Service Request - {{deviceType}}",
+    "emailjs": {
+      "serviceId": "service_sturjxf",
+      "templateId": "template_iugkice",
+      "userId": "z1Q27BbZdMW7COzTC"
+    }
   },
   "location": {
     "name": "Click All Done",

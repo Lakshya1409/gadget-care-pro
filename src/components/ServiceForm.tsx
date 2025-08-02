@@ -115,10 +115,8 @@ export const ServiceForm = ({
   // Send email via EmailJS
   const sendEmail = async (formData: any) => {
     try {
-      // EmailJS configuration
-      const serviceId = "service_sturjxf"; // Your EmailJS service ID
-      const templateId = "template_xwhofyo"; // Your EmailJS template ID
-      const userId = "z1Q27BbZdMW7COzTC"; // Your EmailJS public key
+      // EmailJS configuration from config
+      const { serviceId, templateId, userId } = config.email.emailjs;
 
       const templateParams = {
         name: formData.name,
@@ -133,7 +131,7 @@ export const ServiceForm = ({
         service_type:
           serviceType === "pickAndDrop"
             ? "Pick and Drop Service"
-            : "Normal Service",
+            : "In-Store Service",
         address: formData.address || "Not applicable",
         service_center: formData.serviceCenter || "Not applicable",
         submitted_at: new Date().toLocaleString(),
