@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
+import { config } from "@/config/site-config";
 
 interface HeroProps {
   onGetStarted: () => void;
@@ -12,7 +13,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
   const features = [
     "Expert Technicians",
     "Same-Day Service",
-    "1-Year Warranty",
+    `${config.business.warranty.duration} Warranty`,
   ];
 
   return (
@@ -95,7 +96,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             className="text-4xl md:text-6xl font-bold mb-6 leading-tight"
           >
             Professional
-            <span className="text-gradient block">Tech Repair</span>
+            <span className="text-gradient block">{config.site.tagline}</span>
           </motion.h1>
 
           {/* Simple Subtitle */}
@@ -108,7 +109,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             Fast, reliable repair services for laptops, mobiles, and tablets.
             Expert technicians, guaranteed quality.{" "}
             <span className="text-primary font-semibold">
-              Door-to-door service available!
+              Pick and drop service available!
             </span>
           </motion.p>
 
@@ -147,9 +148,9 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
               Get Free Quote
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
-            <Link to="/door-to-door">
-              <Button className="btn-door-to-door text-base px-8 py-3">
-                Door-to-Door Service
+            <Link to="/pick-and-drop">
+              <Button className="btn-pick-drop text-base px-8 py-3">
+                Pick and Drop Service
               </Button>
             </Link>
           </motion.div>

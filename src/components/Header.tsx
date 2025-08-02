@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import { config } from "@/config/site-config";
+import logo from "@/assets/site-logo.jpg";
 
 interface HeaderProps {
   onGetStarted: () => void;
@@ -50,10 +51,10 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               whileHover={{ scale: 1.05 }}
               className="flex items-center gap-3"
             >
-              <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-lg">C</span>
-              </div>
-              <span className="text-xl font-bold">{config.site.name}</span>
+              <img src={logo} alt={config.site.name} className="h-12 w-auto" />
+              <span className="text-xl font-bold text-foreground">
+                Click-All DONE
+              </span>
             </motion.div>
           </Link>
 
@@ -80,14 +81,14 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               Services
             </Link>
             <Link
-              to="/door-to-door"
+              to="/pick-and-drop"
               className={`font-medium transition-colors ${
-                location.pathname === "/door-to-door"
+                location.pathname === "/pick-and-drop"
                   ? "text-primary"
                   : "text-foreground hover:text-primary"
               }`}
             >
-              Door-to-Door
+              Pick and Drop
             </Link>
 
             <button
@@ -97,14 +98,20 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               Get Quote
             </button>
             <div className="flex items-center gap-6 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
+              <a
+                href={`tel:${config.contact.phone}`}
+                className="flex items-center gap-2 hover:text-primary transition-colors"
+              >
                 <Phone className="w-4 h-4" />
                 <span>{config.contact.phone}</span>
-              </div>
-              <div className="flex items-center gap-2">
+              </a>
+              <a
+                href={`mailto:${config.contact.email}`}
+                className="flex items-center gap-2 hover:text-primary transition-colors"
+              >
                 <Mail className="w-4 h-4" />
                 <span>{config.contact.email}</span>
-              </div>
+              </a>
             </div>
           </nav>
 
@@ -163,15 +170,15 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
                 Services
               </Link>
               <Link
-                to="/door-to-door"
+                to="/pick-and-drop"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`block w-full text-left py-2 font-medium transition-colors ${
-                  location.pathname === "/door-to-door"
+                  location.pathname === "/pick-and-drop"
                     ? "text-primary"
                     : "text-foreground hover:text-primary"
                 }`}
               >
-                Door-to-Door
+                Pick and Drop
               </Link>
 
               <button
@@ -185,14 +192,20 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               </button>
 
               <div className="space-y-2 pt-4 border-t border-border/30">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <a
+                  href={`tel:${config.contact.phone}`}
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
                   <Phone className="w-4 h-4" />
                   <span>{config.contact.phone}</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                </a>
+                <a
+                  href={`mailto:${config.contact.email}`}
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                >
                   <Mail className="w-4 h-4" />
                   <span>{config.contact.email}</span>
-                </div>
+                </a>
               </div>
 
               <Button

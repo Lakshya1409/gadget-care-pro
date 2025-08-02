@@ -5,6 +5,7 @@ import { Award, Users, Clock, Shield, Wrench, Zap } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
+import { config } from "@/config/site-config";
 import { useNavigate } from "react-router-dom";
 
 const About = () => {
@@ -23,10 +24,26 @@ const About = () => {
   };
 
   const stats = [
-    { number: "10+", label: "Years Experience", icon: Clock },
-    { number: "15,000+", label: "Devices Repaired", icon: Wrench },
-    { number: "99%", label: "Success Rate", icon: Award },
-    { number: "24/7", label: "Support Available", icon: Shield },
+    {
+      number: config.business.experience.years,
+      label: config.business.experience.label,
+      icon: Clock,
+    },
+    {
+      number: config.business.stats.devicesRepaired,
+      label: "Devices Repaired",
+      icon: Wrench,
+    },
+    {
+      number: config.business.stats.successRate,
+      label: "Success Rate",
+      icon: Award,
+    },
+    {
+      number: config.business.stats.supportHours,
+      label: "Support Available",
+      icon: Shield,
+    },
   ];
 
   const values = [
@@ -39,8 +56,7 @@ const About = () => {
     {
       icon: Shield,
       title: "Quality Guaranteed",
-      description:
-        "All repairs come with our comprehensive 1-year warranty for your peace of mind.",
+      description: `All repairs come with our comprehensive ${config.business.warranty.duration} warranty for your peace of mind.`,
     },
     {
       icon: Users,
@@ -63,7 +79,7 @@ const About = () => {
             className="text-center max-w-4xl mx-auto"
           >
             <Badge variant="secondary" className="mb-6">
-              About TechFix Pro
+              About {config.site.name}
             </Badge>
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
               Trusted Tech Repair
@@ -119,7 +135,7 @@ const About = () => {
               <h2 className="text-3xl md:text-4xl font-bold mb-6">Our Story</h2>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>
-                  TechFix Pro was founded in 2014 with a simple mission: to
+                  {config.site.name} was founded with a simple mission: to
                   provide honest, reliable, and fast tech repair services to our
                   community. What started as a small local shop has grown into a
                   trusted name in tech repair.
@@ -193,26 +209,7 @@ const About = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            {[
-              {
-                name: "Alex Rodriguez",
-                role: "Lead Technician",
-                experience: "8 years experience",
-                specialties: ["Mobile Repair", "Data Recovery"],
-              },
-              {
-                name: "Sarah Chen",
-                role: "Laptop Specialist",
-                experience: "6 years experience",
-                specialties: ["MacBook Repair", "Hardware Upgrades"],
-              },
-              {
-                name: "Mike Johnson",
-                role: "Tech Support Manager",
-                experience: "10 years experience",
-                specialties: ["Customer Service", "Quality Control"],
-              },
-            ].map((member, index) => (
+            {config.business.team.map((member, index) => (
               <motion.div
                 key={member.name}
                 initial={{ opacity: 0, y: 30 }}
@@ -235,15 +232,9 @@ const About = () => {
                     {member.experience}
                   </p>
                   <div className="space-y-1">
-                    {member.specialties.map((specialty) => (
-                      <Badge
-                        key={specialty}
-                        variant="secondary"
-                        className="text-xs mr-1"
-                      >
-                        {specialty}
-                      </Badge>
-                    ))}
+                    <Badge variant="secondary" className="text-xs">
+                      {member.specialization}
+                    </Badge>
                   </div>
                 </Card>
               </motion.div>

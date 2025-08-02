@@ -32,7 +32,7 @@ export interface SiteConfig {
       description: string;
       image: string;
     };
-    doorToDoor: {
+    pickAndDrop: {
       name: string;
       description: string;
       highlighted: boolean;
@@ -49,6 +49,42 @@ export interface SiteConfig {
     to: string;
     subject: string;
   };
+  location: {
+    name: string;
+    address: string;
+    city: string;
+    state: string;
+    pincode: string;
+    googleMapLink: string;
+    serviceAreas: string[];
+  };
+  business: {
+    experience: {
+      years: string;
+      label: string;
+    };
+    warranty: {
+      duration: string;
+      description: string;
+    };
+    rating: {
+      score: string;
+      maxScore: string;
+      reviews: string;
+      fullText: string;
+    };
+    stats: {
+      devicesRepaired: string;
+      successRate: string;
+      supportHours: string;
+    };
+    team: Array<{
+      name: string;
+      role: string;
+      experience: string;
+      specialization: string;
+    }>;
+  };
 }
 
 export const config: SiteConfig = siteConfig;
@@ -62,3 +98,11 @@ export const getContactEmail = () => config.contact.email;
 export const getBusinessHours = () => config.contact.businessHours;
 export const getServiceInfo = (serviceType: keyof typeof config.services) =>
   config.services[serviceType];
+export const getLocation = () => config.location;
+export const getServiceAreas = () => config.location.serviceAreas;
+export const getBusinessInfo = () => config.business;
+export const getExperience = () => config.business.experience;
+export const getWarranty = () => config.business.warranty;
+export const getRating = () => config.business.rating;
+export const getStats = () => config.business.stats;
+export const getTeam = () => config.business.team;

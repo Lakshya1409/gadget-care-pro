@@ -192,7 +192,7 @@
     @apply bg-white/10 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-lg font-medium hover:bg-white/20 transition-all duration-300;
   }
 
-  .btn-door-to-door {
+  .btn-pick-drop {
     @apply bg-transparent border-2 border-primary text-primary px-8 py-4 rounded-xl font-semibold text-lg hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-105 active:scale-95 hover:shadow-glow;
   }
 

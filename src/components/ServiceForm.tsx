@@ -87,7 +87,7 @@ export const ServiceForm = ({ onClose }: ServiceFormProps) => {
     try {
       // EmailJS configuration
       const serviceId = "service_sturjxf"; // Your EmailJS service ID
-      const templateId = "template_iugkice"; // Your EmailJS template ID
+      const templateId = "template_xwhofyo"; // Your EmailJS template ID
       const userId = "z1Q27BbZdMW7COzTC"; // Your EmailJS public key
 
       const templateParams = {
@@ -201,68 +201,83 @@ export const ServiceForm = ({ onClose }: ServiceFormProps) => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="space-y-6"
             >
-              <Card className="p-6 bg-gradient-card">
-                <h3 className="text-xl font-semibold mb-4">
+              <Card className="p-4 sm:p-6 bg-gradient-card">
+                <h3 className="text-lg sm:text-xl font-semibold mb-4">
                   Contact Information
                 </h3>
 
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
-                      <Phone className="w-5 h-5 text-primary" />
+                <div className="space-y-3 sm:space-y-4">
+                  <a
+                    href={`tel:${config.contact.phone}`}
+                    className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
+                  >
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                     </div>
-                    <div>
-                      <p className="font-medium">Phone</p>
-                      <p className="text-muted-foreground">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium text-sm sm:text-base">Phone</p>
+                      <p className="text-muted-foreground text-xs sm:text-sm break-all">
                         {config.contact.phone}
                       </p>
                     </div>
-                  </div>
+                  </a>
 
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
-                      <Mail className="w-5 h-5 text-accent" />
+                  <a
+                    href={`mailto:${config.contact.email}`}
+                    className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
+                  >
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
                     </div>
-                    <div>
-                      <p className="font-medium">Email</p>
-                      <p className="text-muted-foreground">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium text-sm sm:text-base">Email</p>
+                      <p className="text-muted-foreground text-xs sm:text-sm break-all">
                         {config.contact.email}
                       </p>
                     </div>
-                  </div>
+                  </a>
 
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
-                      <MessageSquare className="w-5 h-5 text-success" />
+                  <a
+                    href={`https://wa.me/${config.contact.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
+                  >
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-success/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-success" />
                     </div>
-                    <div>
-                      <p className="font-medium">WhatsApp</p>
-                      <p className="text-muted-foreground">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium text-sm sm:text-base">
+                        WhatsApp
+                      </p>
+                      <p className="text-muted-foreground text-xs sm:text-sm break-all">
                         {config.contact.phone}
                       </p>
                     </div>
-                  </div>
+                  </a>
                 </div>
               </Card>
 
-              <Card className="p-6 bg-gradient-card">
-                <h3 className="text-xl font-semibold mb-4">Service Hours</h3>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span>Monday - Friday</span>
-                    <span className="font-medium">
+              <Card className="p-4 sm:p-6 bg-gradient-card">
+                <h3 className="text-lg sm:text-xl font-semibold mb-4">
+                  Service Hours
+                </h3>
+                <div className="space-y-2 text-xs sm:text-sm">
+                  <div className="flex justify-between items-center">
+                    <span className="flex-shrink-0">Monday - Friday</span>
+                    <span className="font-medium text-right ml-2">
                       {config.contact.businessHours.weekdays}
                     </span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Saturday</span>
-                    <span className="font-medium">
+                  <div className="flex justify-between items-center">
+                    <span className="flex-shrink-0">Saturday</span>
+                    <span className="font-medium text-right ml-2">
                       {config.contact.businessHours.saturday}
                     </span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Sunday</span>
-                    <span className="font-medium">
+                  <div className="flex justify-between items-center">
+                    <span className="flex-shrink-0">Sunday</span>
+                    <span className="font-medium text-right ml-2">
                       {config.contact.businessHours.sunday}
                     </span>
                   </div>

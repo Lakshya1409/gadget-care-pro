@@ -2,7 +2,7 @@
   "site": {
     "name": "Click All Done",
     "tagline": "Professional Device Repair Services",
-    "description": "Expert repair services for laptops, mobile phones, tablets, and other electronic devices with door-to-door service available."
+    "description": "Expert repair services for laptops, mobile phones, tablets, and other electronic devices with pick and drop service available."
   },
   "contact": {
     "phone": "+91 7009270436",
@@ -30,9 +30,9 @@
       "description": "Reliable tablet repair services",
       "image": "/src/assets/tablet-repair.jpg"
     },
-    "doorToDoor": {
-      "name": "Door-to-Door Service",
-      "description": "Convenient door-to-door repair service",
+    "pickAndDrop": {
+      "name": "Pick and Drop Service",
+      "description": "Convenient pick and drop repair service",
       "highlighted": true
     }
   },
@@ -46,5 +46,62 @@
     "from": "Clickalldoneindia@gmail.com",
     "to": "Clickalldoneindia@gmail.com",
     "subject": "New Service Request - {{deviceType}}"
+  },
+  "location": {
+    "name": "Click All Done",
+    "address": "Shop No. 123, Main Market, Kharar, Punjab 140301",
+    "city": "Kharar",
+    "state": "Punjab",
+    "pincode": "140301",
+    "googleMapLink": "https://maps.google.com/?q=Kharar,Punjab",
+    "serviceAreas": [
+      "Kharar",
+      "Mohali",
+      "Chandigarh",
+      "Panchkula",
+      "Zirakpur",
+      "Kurali"
+    ]
+  },
+  "business": {
+    "experience": {
+      "years": "25+",
+      "label": "Years Experience"
+    },
+    "warranty": {
+      "duration": "1-year",
+      "description": "All repairs backed by comprehensive warranty"
+    },
+    "rating": {
+      "score": "4.9",
+      "maxScore": "5",
+      "reviews": "2,500+",
+      "fullText": "4.9/5 from 2,500+ reviews"
+    },
+    "stats": {
+      "devicesRepaired": "15,000+",
+      "successRate": "99%",
+      "supportHours": "24/7"
+    },
+    "team": [
+      {
+        "name": "Rajesh Kumar",
+        "role": "Senior Technician",
+        "experience": "8 years experience",
+        "specialization": "Laptop & Desktop Repair"
+      },
+      {
+        "name": "Priya Sharma",
+        "role": "Mobile Specialist",
+        "experience": "6 years experience",
+        "specialization": "Smartphone & Tablet Repair"
+      },
+      {
+        "name": "Amit Patel",
+        "role": "Technical Lead",
+        "experience": "10 years experience",
+        "specialization": "Advanced Diagnostics & Data Recovery"
+      }
+    ]
   }
 }

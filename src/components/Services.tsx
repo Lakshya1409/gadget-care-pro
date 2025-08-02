@@ -13,6 +13,7 @@ import {
 import laptopRepairImg from "@/assets/laptop-repair.jpg";
 import mobileRepairImg from "@/assets/mobile-repair.jpg";
 import tabletRepairImg from "@/assets/tablet-repair.jpg";
+import { config } from "@/config/site-config";
 
 interface ServicesProps {
   onBookService: () => void;
@@ -32,7 +33,6 @@ export const Services = ({ onBookService }: ServicesProps) => {
         "Hardware Upgrade",
         "Virus Removal",
       ],
-      price: "Starting at $49",
     },
     {
       icon: Smartphone,
@@ -46,7 +46,6 @@ export const Services = ({ onBookService }: ServicesProps) => {
         "Water Damage",
         "Camera Fix",
       ],
-      price: "Starting at $29",
     },
     {
       icon: Tablet,
@@ -60,11 +59,10 @@ export const Services = ({ onBookService }: ServicesProps) => {
         "Performance Fix",
         "Data Recovery",
       ],
-      price: "Starting at $39",
     },
     {
       icon: Truck,
-      title: "Door-to-Door Service",
+      title: "Pick and Drop Service",
       image: null, // Will use gradient background instead
       description:
         "We come to you! Professional tech repair service at your doorstep with pickup, delivery, and on-site repairs.",
@@ -74,7 +72,6 @@ export const Services = ({ onBookService }: ServicesProps) => {
         "Flexible Scheduling",
         "Same Warranty",
       ],
-      price: "Starting at $39",
     },
   ];
 
@@ -86,8 +83,8 @@ export const Services = ({ onBookService }: ServicesProps) => {
     },
     {
       icon: Shield,
-      title: "1-Year Warranty",
-      description: "All repairs backed by comprehensive warranty",
+      title: `${config.business.warranty.duration} Warranty`,
+      description: config.business.warranty.description,
     },
     {
       icon: Wrench,
@@ -162,10 +159,7 @@ export const Services = ({ onBookService }: ServicesProps) => {
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between mt-auto">
-                  <span className="text-lg font-semibold text-primary">
-                    {service.price}
-                  </span>
+                <div className="flex items-center justify-end mt-auto">
                   <Button
                     onClick={onBookService}
                     variant="outline"
@@ -206,7 +200,7 @@ export const Services = ({ onBookService }: ServicesProps) => {
           ))}
         </motion.div>
 
-        {/* Door-to-Door Highlight Section */}
+        {/* Pick and Drop Highlight Section */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -219,17 +213,20 @@ export const Services = ({ onBookService }: ServicesProps) => {
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <Truck className="w-8 h-8 text-primary" />
-                  <h3 className="text-2xl font-bold">Door-to-Door Service</h3>
+                  <h3 className="text-2xl font-bold">Pick and Drop Service</h3>
                 </div>
                 <p className="text-lg text-muted-foreground mb-6">
-                  Can't make it to our shop? No problem! Our door-to-door
+                  Can't make it to our shop? No problem! Our pick and drop
                   service brings professional tech repair right to your doorstep
                   with the same quality and warranty.
                 </p>
                 <div className="space-y-3 mb-8">
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-primary rounded-full" />
-                    <span>Free pickup and delivery within 20 miles</span>
+                    <span>
+                      Free pickup and delivery in{" "}
+                      {config.location.serviceAreas.slice(0, 3).join(", ")}
+                    </span>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-primary rounded-full" />
@@ -239,14 +236,17 @@ export const Services = ({ onBookService }: ServicesProps) => {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-primary rounded-full" />
-                    <span>Same 1-year warranty as in-store service</span>
+                    <span>
+                      Same {config.business.warranty.duration} warranty as
+                      in-store service
+                    </span>
                   </div>
                 </div>
                 <Button
                   onClick={onBookService}
                   className="bg-gradient-primary text-white px-6 py-3 rounded-lg font-medium hover:shadow-glow transition-all duration-300"
                 >
-                  Schedule Door-to-Door Service
+                  Schedule Pick and Drop Service
                 </Button>
               </div>
               <div className="text-center">

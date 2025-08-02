@@ -25,6 +25,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ServiceForm } from "@/components/ServiceForm";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
+import { config } from "@/config/site-config";
 
 const Services = () => {
   useScrollToTop();
@@ -43,10 +44,9 @@ const Services = () => {
   const services = [
     {
       icon: Laptop,
-      title: "Laptop Repair",
+      title: config.services.laptop.name,
       image: laptopRepairImg,
-      description:
-        "Complete laptop repair services including screen replacement, keyboard repair, hardware upgrades, and software troubleshooting.",
+      description: config.services.laptop.description,
       features: [
         "Screen Replacement",
         "Keyboard Repair",
@@ -55,15 +55,13 @@ const Services = () => {
         "Data Recovery",
         "Performance Optimization",
       ],
-      price: "Starting at $49",
       popular: false,
     },
     {
       icon: Smartphone,
-      title: "Mobile Repair",
+      title: config.services.mobile.name,
       image: mobileRepairImg,
-      description:
-        "Expert mobile phone repair for all brands including screen repair, battery replacement, water damage recovery, and more.",
+      description: config.services.mobile.description,
       features: [
         "Screen Repair",
         "Battery Replacement",
@@ -72,15 +70,13 @@ const Services = () => {
         "Charging Port",
         "Speaker Repair",
       ],
-      price: "Starting at $29",
       popular: true,
     },
     {
       icon: Tablet,
-      title: "Tablet Repair",
+      title: config.services.tablet.name,
       image: tabletRepairImg,
-      description:
-        "Professional tablet repair services for iPads and Android tablets including screen, charging port, and performance issues.",
+      description: config.services.tablet.description,
       features: [
         "Screen Replacement",
         "Port Repair",
@@ -89,7 +85,6 @@ const Services = () => {
         "Battery Service",
         "WiFi Issues",
       ],
-      price: "Starting at $39",
       popular: false,
     },
   ];
@@ -116,8 +111,7 @@ const Services = () => {
     {
       icon: Shield,
       title: "Same Warranty",
-      description:
-        "All door-to-door services come with the same 1-year warranty as in-store repairs.",
+      description: `All pick and drop services come with the same ${config.business.warranty.duration} warranty as in-store repairs.`,
     },
   ];
 
@@ -140,7 +134,7 @@ const Services = () => {
     {
       icon: CheckCircle,
       title: "Quality Guaranteed",
-      description: "1-year warranty on all repairs",
+      description: `${config.business.warranty.duration} warranty on all repairs`,
     },
   ];
 
@@ -248,10 +242,7 @@ const Services = () => {
                       ))}
                     </div>
 
-                    <div className="flex items-center justify-between mt-auto">
-                      <span className="text-lg font-semibold text-primary">
-                        {service.price}
-                      </span>
+                    <div className="flex items-center justify-end mt-auto">
                       <Button
                         onClick={handleGetStarted}
                         variant="outline"
@@ -280,13 +271,13 @@ const Services = () => {
             className="text-center mb-16"
           >
             <Badge variant="secondary" className="mb-6">
-              Door-to-Door Service
+              Pick and Drop Service
             </Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               We Come to <span className="text-gradient">You!</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Can't make it to our shop? No problem! Our door-to-door service
+              Can't make it to our shop? No problem! Our pick and drop service
               brings professional tech repair right to your doorstep.
             </p>
           </motion.div>
@@ -299,14 +290,14 @@ const Services = () => {
               transition={{ duration: 0.8 }}
             >
               <h3 className="text-2xl font-bold mb-6">
-                Convenient Door-to-Door Repair Service
+                Convenient Pick and Drop Repair Service
               </h3>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>
                   We understand that life gets busy and you can't always bring
-                  your devices to us. That's why we offer our popular
-                  door-to-door service that brings professional tech repair
-                  right to your home or office.
+                  your devices to us. That's why we offer our popular pick and
+                  drop service that brings professional tech repair right to
+                  your home or office.
                 </p>
                 <p>
                   Our mobile technicians are fully equipped with all the tools
@@ -325,7 +316,8 @@ const Services = () => {
                 <div className="flex items-center gap-3">
                   <MapPin className="w-5 h-5 text-primary" />
                   <span className="font-medium">
-                    Service Area: 20-mile radius
+                    Service Area:{" "}
+                    {config.location.serviceAreas.slice(0, 3).join(", ")}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
@@ -395,7 +387,8 @@ const Services = () => {
             className="text-center mb-16"
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Why Choose <span className="text-gradient">TechFix Pro</span>
+              Why Choose{" "}
+              <span className="text-gradient">{config.site.name}</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               We're committed to providing the best tech repair experience
@@ -439,7 +432,7 @@ const Services = () => {
             </h2>
             <p className="text-xl text-muted-foreground mb-8">
               Book your repair today and experience our professional service.
-              Available both in-store and door-to-door.
+              Available both in-store and pick and drop.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
@@ -449,14 +442,13 @@ const Services = () => {
               >
                 Book Repair Now
               </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="px-8 py-3 rounded-lg font-medium"
+              <a
+                href={`tel:${config.contact.phone}`}
+                className="inline-flex items-center justify-center px-8 py-3 rounded-lg font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
               >
                 <Phone className="w-4 h-4 mr-2" />
-                Call Us: (555) 123-TECH
-              </Button>
+                Call Us: {config.contact.phone}
+              </a>
             </div>
           </motion.div>
         </div>

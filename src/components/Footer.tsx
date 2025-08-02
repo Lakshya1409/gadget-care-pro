@@ -1,7 +1,17 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock, Star } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Star,
+  Facebook,
+  Instagram,
+  Twitter,
+} from "lucide-react";
 import { config } from "@/config/site-config";
+import logo from "@/assets/site-logo.jpg";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -18,10 +28,10 @@ export const Footer = () => {
             transition={{ duration: 0.6 }}
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-lg">C</span>
-              </div>
-              <span className="text-xl font-bold">{config.site.name}</span>
+              <img src={logo} alt={config.site.name} className="h-12 w-auto" />
+              <span className="text-xl font-bold text-background">
+                Click-All DONE
+              </span>
             </div>
             <p className="text-background/80 mb-6 leading-relaxed">
               {config.site.description}
@@ -33,7 +43,7 @@ export const Footer = () => {
                 ))}
               </div>
               <span className="text-background/80">
-                4.9/5 from 2,500+ reviews
+                {config.business.rating.fullText}
               </span>
             </div>
           </motion.div>
@@ -47,29 +57,42 @@ export const Footer = () => {
           >
             <h3 className="text-lg font-semibold mb-6">Contact Information</h3>
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
+              <a
+                href={`tel:${config.contact.phone}`}
+                className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+              >
                 <Phone className="w-5 h-5 text-primary" />
                 <div>
                   <p className="font-medium">{config.contact.phone}</p>
                   <p className="text-sm text-background/70">24/7 Support</p>
                 </div>
-              </div>
-              <div className="flex items-center gap-3">
+              </a>
+              <a
+                href={`mailto:${config.contact.email}`}
+                className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+              >
                 <Mail className="w-5 h-5 text-accent" />
                 <div>
                   <p className="font-medium">{config.contact.email}</p>
                   <p className="text-sm text-background/70">Quick Response</p>
                 </div>
-              </div>
-              <div className="flex items-center gap-3">
+              </a>
+              <a
+                href={config.location.googleMapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+              >
                 <MapPin className="w-5 h-5 text-success" />
                 <div>
-                  <p className="font-medium">Door-to-Door Service</p>
+                  <p className="font-medium">
+                    {config.location.city}, {config.location.state}
+                  </p>
                   <p className="text-sm text-background/70">
-                    Available in your area
+                    {config.location.address}
                   </p>
                 </div>
-              </div>
+              </a>
             </div>
           </motion.div>
 
@@ -83,9 +106,9 @@ export const Footer = () => {
             <h3 className="text-lg font-semibold mb-6">Our Services</h3>
             <ul className="space-y-3">
               {[
-                "Laptop Screen Repair",
-                "Mobile Screen Replacement",
-                "Tablet Repair Services",
+                `${config.services.laptop.name}`,
+                `${config.services.mobile.name}`,
+                `${config.services.tablet.name}`,
                 "Battery Replacement",
                 "Water Damage Recovery",
                 "Hardware Upgrades",
@@ -151,14 +174,7 @@ export const Footer = () => {
                     About Us
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    to="/contact"
-                    className="text-background/80 hover:text-background transition-colors"
-                  >
-                    Contact
-                  </Link>
-                </li>
+
                 <li>
                   <a
                     href="#service-form"
@@ -201,9 +217,35 @@ export const Footer = () => {
             <div className="flex items-center gap-6 text-sm text-background/70">
               <span>Licensed & Insured</span>
               <span>•</span>
-              <span>1-Year Warranty</span>
+              <span>{config.business.warranty.duration} Warranty</span>
               <span>•</span>
               <span>Expert Technicians</span>
+            </div>
+            <div className="flex items-center gap-4">
+              <a
+                href={config.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-background/70 hover:text-background transition-colors"
+              >
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a
+                href={config.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-background/70 hover:text-background transition-colors"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a
+                href={config.social.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-background/70 hover:text-background transition-colors"
+              >
+                <Twitter className="w-5 h-5" />
+              </a>
             </div>
           </div>
         </motion.div>
