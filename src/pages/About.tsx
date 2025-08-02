@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { config } from "@/config/site-config";
 import { useNavigate } from "react-router-dom";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/about-us-hero.jpg";
 
 const About = () => {
   useScrollToTop();
