@@ -6,6 +6,7 @@ import { Award, Users, Clock, Shield, Wrench, Zap } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
+import { SEO } from "@/components/SEO";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { config } from "@/config/site-config";
 import { useNavigate } from "react-router-dom";
@@ -76,6 +77,11 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="About Us - Trusted Tech Repair Experts"
+        description="Learn about Click All Done's 25+ years of experience in laptop repair, mobile repair, and tablet repair services in Tricity. Our expert team provides professional tech repair with 1-year warranty."
+        keywords="about Click All Done, tech repair experts, laptop repair Chandigarh, mobile repair Mohali, tablet repair Panchkula, professional repair service, 25 years experience"
+      />
       <Header onGetStarted={handleGetStarted} />
       <HeroSection
         badge={`About ${config.site.name}`}

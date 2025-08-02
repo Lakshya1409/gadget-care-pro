@@ -26,6 +26,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ServiceForm } from "@/components/ServiceForm";
 import { HeroSection } from "@/components/HeroSection";
+import { SEO } from "@/components/SEO";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { config } from "@/config/site-config";
 import heroBg from "@/assets/service-hero.jpg";
@@ -161,6 +162,11 @@ const Services = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Our Services - Laptop, Mobile & Tablet Repair"
+        description="Professional laptop repair, mobile repair, and tablet repair services in Tricity. Free pick and drop service, same day repair, 1-year warranty. Expert technicians for all device brands."
+        keywords="laptop repair service, mobile repair service, tablet repair service, computer repair Chandigarh, phone repair Mohali, device repair Panchkula, pick and drop service, same day repair"
+      />
       <Header onGetStarted={handleGetStarted} />
       <HeroSection
         badge="Our Services"

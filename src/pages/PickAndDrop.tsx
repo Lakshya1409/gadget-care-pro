@@ -23,6 +23,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ServiceForm } from "@/components/ServiceForm";
 import { HeroSection } from "@/components/HeroSection";
+import { SEO } from "@/components/SEO";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { config } from "@/config/site-config";
 import heroBg from "@/assets/door-to-door.jpg";
@@ -143,6 +144,11 @@ const PickAndDrop = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Pick and Drop Service - Free Home Pickup & Delivery"
+        description="Free pick and drop service for laptop repair, mobile repair, and tablet repair in Tricity. We come to you! Available in Chandigarh, Mohali, Panchkula with same day repair."
+        keywords="pick and drop service, home pickup repair, mobile repair at home, laptop repair pickup, tablet repair delivery, free pickup service, repair at doorstep, Tricity repair service"
+      />
       <Header onGetStarted={handleGetStarted} />
       <HeroSection
         badge="Pick and Drop Service"
