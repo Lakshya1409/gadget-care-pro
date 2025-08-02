@@ -207,8 +207,9 @@ const Services = () => {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
               >
                 <Card
-                  className={`card-service group cursor-pointer h-full relative ${service.popular ? "ring-2 ring-primary" : ""
-                    }`}
+                  className={`card-service group cursor-pointer h-full relative ${
+                    service.popular ? "ring-2 ring-primary" : ""
+                  }`}
                 >
                   {service.popular && (
                     <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-primary-foreground">
