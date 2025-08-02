@@ -24,7 +24,7 @@ import { Footer } from "@/components/Footer";
 import { ServiceForm } from "@/components/ServiceForm";
 import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 import { config } from "@/config/site-config";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/door-to-door.jpg";
 
 const PickAndDrop = () => {
   useScrollToTop();
