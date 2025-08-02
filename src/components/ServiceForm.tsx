@@ -344,7 +344,7 @@ export const ServiceForm = ({
                 </h3>
                 <div className="space-y-2 text-xs sm:text-sm">
                   <div className="flex justify-between items-center">
-                    <span className="flex-shrink-0">Monday - Friday</span>
+                    <span className="flex-shrink-0">Weekdays</span>
                     <span className="font-medium text-right ml-2">
                       {config.contact.businessHours.weekdays}
                     </span>
