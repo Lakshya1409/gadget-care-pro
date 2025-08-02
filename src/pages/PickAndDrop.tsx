@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,12 @@ import heroBg from "@/assets/hero-bg.jpg";
 const PickAndDrop = () => {
   useScrollToTop();
 
+  useEffect(() => {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 100);
+  }, []);
+
   const handleGetStarted = () => {
     const formElement = document.getElementById("service-form");
     if (formElement) {
@@ -43,8 +50,9 @@ const PickAndDrop = () => {
     {
       icon: Truck,
       title: "Free Pickup & Delivery",
-      description:
-        "We come to you! Free pickup and delivery in Kharar, Mohali, Chandigarh and nearby areas.",
+      description: `We come to you! Free pickup and delivery in ${config.location.serviceAreas
+        .slice(0, 3)
+        .join(", ")} and nearby areas.`,
     },
     {
       icon: Home,
@@ -81,25 +89,25 @@ const PickAndDrop = () => {
 
   const testimonials = [
     {
-      name: "Rajesh Kumar",
+      name: config.business.team[0].name,
       rating: 5,
       comment:
         "बहुत अच्छी सर्विस! मेरे लैपटॉप को उठाया और उसी दिन ठीक करके वापस लाया। टेक्निशियन बहुत प्रोफेशनल था।",
-      location: "Kharar",
+      location: config.location.serviceAreas[0],
     },
     {
-      name: "Priya Sharma",
+      name: config.business.team[1].name,
       rating: 5,
       comment:
         "Perfect timing and excellent work. My iPhone screen replacement was done quickly and the quality is amazing. Will definitely use again!",
-      location: "Mohali",
+      location: config.location.serviceAreas[1],
     },
     {
-      name: "Amit Patel",
+      name: config.business.team[2].name,
       rating: 5,
       comment:
         "Very reliable service. They came to my home and fixed my tablet charging issue. The technician was knowledgeable and courteous.",
-      location: "Chandigarh",
+      location: config.location.serviceAreas[2],
     },
   ];
 
@@ -173,7 +181,23 @@ const PickAndDrop = () => {
               >
                 Book Pick and Drop Service
               </Button>
-              <Button variant="outline" className="text-base px-8 py-3">
+              <Button
+                variant="outline"
+                className="text-base px-8 py-3"
+                onClick={() => {
+                  const serviceAreasSection =
+                    document.getElementById("service-areas");
+                  if (serviceAreasSection) {
+                    const headerHeight = 80; // Approximate header height
+                    const elementPosition =
+                      serviceAreasSection.offsetTop - headerHeight;
+                    window.scrollTo({
+                      top: elementPosition,
+                      behavior: "smooth",
+                    });
+                  }
+                }}
+              >
                 View Service Areas
               </Button>
             </div>
@@ -228,7 +252,7 @@ const PickAndDrop = () => {
       </section>
 
       {/* Service Areas */}
-      <section className="py-16 bg-muted/30">
+      <section id="service-areas" className="py-16 bg-muted/30">
         <div className="container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -241,8 +265,11 @@ const PickAndDrop = () => {
               Service <span className="text-gradient">Areas</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              We provide pick and drop service in Kharar, Mohali, Chandigarh and
-              surrounding areas. Contact us to confirm coverage in your area.
+              We provide pick and drop service across the Tricity (
+              {config.location.serviceAreas.slice(0, 3).join(", ")}) and nearby
+              areas including {config.location.serviceAreas.slice(3).join(", ")}
+              . Our technicians are fully equipped to handle all types of device
+              repairs at your doorstep.
             </p>
           </motion.div>
 
@@ -392,7 +419,16 @@ const PickAndDrop = () => {
               >
                 Book Pick and Drop Service
               </Button>
-              <Button variant="outline" className="text-base px-8 py-3">
+              <Button
+                variant="outline"
+                className="text-base px-8 py-3"
+                onClick={() => {
+                  const formElement = document.getElementById("service-form");
+                  if (formElement) {
+                    formElement.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+              >
                 Contact Us
               </Button>
             </div>
@@ -400,7 +436,7 @@ const PickAndDrop = () => {
         </div>
       </section>
 
-      <ServiceForm onClose={handleCloseForm} />
+      <ServiceForm onClose={handleCloseForm} defaultServiceType="pickAndDrop" />
       <Footer />
     </div>
   );

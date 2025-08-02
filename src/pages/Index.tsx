@@ -9,8 +9,12 @@ import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 const Index = () => {
   useScrollToTop();
   const [showServiceForm, setShowServiceForm] = useState(false);
+  const [defaultServiceType, setDefaultServiceType] = useState<
+    "normal" | "pickAndDrop"
+  >("normal");
 
   const handleGetStarted = () => {
+    setDefaultServiceType("normal");
     const formElement = document.getElementById("service-form");
     if (formElement) {
       formElement.scrollIntoView({ behavior: "smooth" });
@@ -18,6 +22,15 @@ const Index = () => {
   };
 
   const handleBookService = () => {
+    setDefaultServiceType("normal");
+    const formElement = document.getElementById("service-form");
+    if (formElement) {
+      formElement.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handlePickAndDropService = () => {
+    setDefaultServiceType("pickAndDrop");
     const formElement = document.getElementById("service-form");
     if (formElement) {
       formElement.scrollIntoView({ behavior: "smooth" });
@@ -32,8 +45,14 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header onGetStarted={handleGetStarted} />
       <Hero onGetStarted={handleGetStarted} />
-      <Services onBookService={handleBookService} />
-      <ServiceForm onClose={handleCloseForm} />
+      <Services
+        onBookService={handleBookService}
+        onPickAndDropService={handlePickAndDropService}
+      />
+      <ServiceForm
+        onClose={handleCloseForm}
+        defaultServiceType={defaultServiceType}
+      />
       <Footer />
     </div>
   );

@@ -53,7 +53,7 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
             >
               <img src={logo} alt={config.site.name} className="h-12 w-auto" />
               <span className="text-xl font-bold text-foreground">
-                Click-All DONE
+                {config.site.name}
               </span>
             </motion.div>
           </Link>

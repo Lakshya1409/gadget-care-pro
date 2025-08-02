@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,25 @@ import heroBg from "@/assets/hero-bg.jpg";
 const Services = () => {
   useScrollToTop();
 
+  // Additional scroll to top on component mount
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const [defaultServiceType, setDefaultServiceType] = useState<
+    "normal" | "pickAndDrop"
+  >("normal");
+
   const handleGetStarted = () => {
+    setDefaultServiceType("normal");
+    const formElement = document.getElementById("service-form");
+    if (formElement) {
+      formElement.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handlePickAndDropService = () => {
+    setDefaultServiceType("pickAndDrop");
     const formElement = document.getElementById("service-form");
     if (formElement) {
       formElement.scrollIntoView({ behavior: "smooth" });
@@ -90,7 +109,7 @@ const Services = () => {
     },
   ];
 
-  const doorToDoorFeatures = [
+  const pickAndDropFeatures = [
     {
       icon: Truck,
       title: "Convenient Pickup & Delivery",
@@ -171,7 +190,7 @@ const Services = () => {
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
               From laptops to smartphones, we provide expert repair services
-              with convenience. Including our popular door-to-door service for
+              with convenience. Including our popular pick and drop service for
               maximum ease.
             </p>
             <Button
@@ -271,7 +290,7 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Door-to-Door Service */}
+      {/* Pick and Drop Service */}
       <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-6">
           <motion.div
@@ -327,8 +346,8 @@ const Services = () => {
                 <div className="flex items-center gap-3">
                   <MapPin className="w-5 h-5 text-primary" />
                   <span className="font-medium">
-                    Service Area:{" "}
-                    {config.location.serviceAreas.slice(0, 3).join(", ")}
+                    Service Area: Tricity (
+                    {config.location.serviceAreas.slice(0, 3).join(", ")})
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
@@ -346,11 +365,11 @@ const Services = () => {
               </div>
 
               <Button
-                onClick={handleGetStarted}
+                onClick={handlePickAndDropService}
                 size="lg"
                 className="mt-8 bg-gradient-primary text-white px-8 py-3 rounded-lg font-medium hover:shadow-glow transition-all duration-300"
               >
-                Schedule Door-to-Door Service
+                Schedule Pick and Drop Service
               </Button>
             </motion.div>
 
@@ -361,7 +380,7 @@ const Services = () => {
               transition={{ duration: 0.8 }}
               className="grid grid-cols-1 sm:grid-cols-2 gap-6"
             >
-              {doorToDoorFeatures.map((feature, index) => (
+              {pickAndDropFeatures.map((feature, index) => (
                 <motion.div
                   key={feature.title}
                   initial={{ opacity: 0, y: 30 }}
@@ -465,7 +484,10 @@ const Services = () => {
         </div>
       </section>
 
-      <ServiceForm onClose={handleCloseForm} />
+      <ServiceForm
+        onClose={handleCloseForm}
+        defaultServiceType={defaultServiceType}
+      />
       <Footer />
     </div>
   );

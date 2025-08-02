@@ -30,7 +30,7 @@ export const Footer = () => {
             <div className="flex items-center gap-3 mb-6">
               <img src={logo} alt={config.site.name} className="h-12 w-auto" />
               <span className="text-xl font-bold text-background">
-                Click-All DONE
+                {config.site.name}
               </span>
             </div>
             <p className="text-background/80 mb-6 leading-relaxed">
@@ -64,7 +64,9 @@ export const Footer = () => {
                 <Phone className="w-5 h-5 text-primary" />
                 <div>
                   <p className="font-medium">{config.contact.phone}</p>
-                  <p className="text-sm text-background/70">24/7 Support</p>
+                  <p className="text-sm text-background/70">
+                    {config.business.stats.supportHours} Support
+                  </p>
                 </div>
               </a>
               <a
@@ -77,22 +79,51 @@ export const Footer = () => {
                   <p className="text-sm text-background/70">Quick Response</p>
                 </div>
               </a>
-              <a
-                href={config.location.googleMapLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-              >
+              <div className="flex items-center gap-3">
                 <MapPin className="w-5 h-5 text-success" />
                 <div>
                   <p className="font-medium">
-                    {config.location.city}, {config.location.state}
+                    {config.location.city} ({config.location.state})
                   </p>
                   <p className="text-sm text-background/70">
-                    {config.location.address}
+                    Pick and Drop Service Available
                   </p>
                 </div>
-              </a>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Our Centers */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
+            <h3 className="text-lg font-semibold mb-6">Our Centers</h3>
+            <div className="space-y-4">
+              {config.location.addresses.map((center) => (
+                <a
+                  key={center.name}
+                  href={center.googleMapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 hover:opacity-80 transition-opacity"
+                >
+                  <MapPin className="w-5 h-5 text-success mt-0.5" />
+                  <div>
+                    <p className="font-medium text-sm">{center.name}</p>
+                    <p className="text-xs text-background/70 leading-relaxed">
+                      {center.address}
+                    </p>
+                    {center.coordinates && (
+                      <p className="text-xs text-background/60 mt-1">
+                        📍 {center.coordinates}
+                      </p>
+                    )}
+                  </div>
+                </a>
+              ))}
             </div>
           </motion.div>
 
@@ -125,80 +156,6 @@ export const Footer = () => {
                 </li>
               ))}
             </ul>
-          </motion.div>
-
-          {/* Hours & Quick Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <h3 className="text-lg font-semibold mb-6">Business Hours</h3>
-            <div className="space-y-3 mb-6">
-              <div className="flex items-center gap-3">
-                <Clock className="w-5 h-5 text-primary" />
-                <div className="text-sm">
-                  <div className="space-y-1">
-                    <div className="flex justify-between gap-2">
-                      <span>Mon - Fri</span>
-                      <span className="text-background/80">
-                        {config.contact.businessHours.weekdays}
-                      </span>
-                    </div>
-                    <div className="flex justify-between gap-2">
-                      <span>Saturday</span>
-                      <span className="text-background/80">
-                        {config.contact.businessHours.saturday}
-                      </span>
-                    </div>
-                    <div className="flex justify-between gap-2">
-                      <span>Sunday</span>
-                      <span className="text-background/80">
-                        {config.contact.businessHours.sunday}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="font-medium">Quick Links</h4>
-              <ul className="space-y-1 text-sm">
-                <li>
-                  <Link
-                    to="/about"
-                    className="text-background/80 hover:text-background transition-colors"
-                  >
-                    About Us
-                  </Link>
-                </li>
-
-                <li>
-                  <a
-                    href="#service-form"
-                    className="text-background/80 hover:text-background transition-colors"
-                  >
-                    Get Quote
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#services"
-                    className="text-background/80 hover:text-background transition-colors"
-                  >
-                    Services
-                  </a>
-                </li>
-                <li>
-                  <span className="text-background/80">Privacy Policy</span>
-                </li>
-                <li>
-                  <span className="text-background/80">Terms of Service</span>
-                </li>
-              </ul>
-            </div>
           </motion.div>
         </div>
 

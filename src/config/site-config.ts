@@ -51,12 +51,18 @@ export interface SiteConfig {
   };
   location: {
     name: string;
-    address: string;
+    addresses: Array<{
+      name: string;
+      address: string;
+      coordinates: string | null;
+      googleMapLink: string;
+    }>;
     city: string;
     state: string;
     pincode: string;
     googleMapLink: string;
     serviceAreas: string[];
+    tricityDescription: string;
   };
   business: {
     experience: {
@@ -100,6 +106,14 @@ export const getServiceInfo = (serviceType: keyof typeof config.services) =>
   config.services[serviceType];
 export const getLocation = () => config.location;
 export const getServiceAreas = () => config.location.serviceAreas;
+export const getAddresses = () => config.location.addresses;
+export const getTricityDescription = () => config.location.tricityDescription;
+export const getMohaliCenter = () =>
+  config.location.addresses.find((addr) => addr.name === "Mohali Center");
+export const getChandigarhCenter = () =>
+  config.location.addresses.find((addr) => addr.name === "Chandigarh Center");
+export const getKhararCenter = () =>
+  config.location.addresses.find((addr) => addr.name === "Kharar Center");
 export const getBusinessInfo = () => config.business;
 export const getExperience = () => config.business.experience;
 export const getWarranty = () => config.business.warranty;

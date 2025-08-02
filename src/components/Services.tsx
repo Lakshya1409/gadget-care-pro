@@ -17,16 +17,19 @@ import { config } from "@/config/site-config";
 
 interface ServicesProps {
   onBookService: () => void;
+  onPickAndDropService?: () => void;
 }
 
-export const Services = ({ onBookService }: ServicesProps) => {
+export const Services = ({
+  onBookService,
+  onPickAndDropService,
+}: ServicesProps) => {
   const services = [
     {
       icon: Laptop,
-      title: "Laptop Repair",
+      title: config.services.laptop.name,
       image: laptopRepairImg,
-      description:
-        "Complete laptop repair services including screen replacement, keyboard repair, hardware upgrades, and software troubleshooting.",
+      description: config.services.laptop.description,
       features: [
         "Screen Replacement",
         "Keyboard Repair",
@@ -36,10 +39,9 @@ export const Services = ({ onBookService }: ServicesProps) => {
     },
     {
       icon: Smartphone,
-      title: "Mobile Repair",
+      title: config.services.mobile.name,
       image: mobileRepairImg,
-      description:
-        "Expert mobile phone repair for all brands including screen repair, battery replacement, water damage recovery, and more.",
+      description: config.services.mobile.description,
       features: [
         "Screen Repair",
         "Battery Replacement",
@@ -49,10 +51,9 @@ export const Services = ({ onBookService }: ServicesProps) => {
     },
     {
       icon: Tablet,
-      title: "Tablet Repair",
+      title: config.services.tablet.name,
       image: tabletRepairImg,
-      description:
-        "Professional tablet repair services for iPads and Android tablets including screen, charging port, and performance issues.",
+      description: config.services.tablet.description,
       features: [
         "Screen Replacement",
         "Port Repair",
@@ -62,10 +63,9 @@ export const Services = ({ onBookService }: ServicesProps) => {
     },
     {
       icon: Truck,
-      title: "Pick and Drop Service",
+      title: config.services.pickAndDrop.name,
       image: null, // Will use gradient background instead
-      description:
-        "We come to you! Professional tech repair service at your doorstep with pickup, delivery, and on-site repairs.",
+      description: config.services.pickAndDrop.description,
       features: [
         "Free Pickup & Delivery",
         "At-Home Repairs",
@@ -224,8 +224,8 @@ export const Services = ({ onBookService }: ServicesProps) => {
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-primary rounded-full" />
                     <span>
-                      Free pickup and delivery in{" "}
-                      {config.location.serviceAreas.slice(0, 3).join(", ")}
+                      Free pickup and delivery across Tricity (
+                      {config.location.serviceAreas.slice(0, 3).join(", ")})
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
@@ -243,7 +243,7 @@ export const Services = ({ onBookService }: ServicesProps) => {
                   </div>
                 </div>
                 <Button
-                  onClick={onBookService}
+                  onClick={onPickAndDropService || onBookService}
                   className="bg-gradient-primary text-white px-6 py-3 rounded-lg font-medium hover:shadow-glow transition-all duration-300"
                 >
                   Schedule Pick and Drop Service

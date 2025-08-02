@@ -49,19 +49,39 @@
   },
   "location": {
     "name": "Click All Done",
-    "address": "Shop No. 123, Main Market, Kharar, Punjab 140301",
-    "city": "Kharar",
-    "state": "Punjab",
+    "addresses": [
+      {
+        "name": "Kharar Center",
+        "address": "HLV film city road bhukhri, Kharar, Sahibzada Ajit Singh Nagar, Punjab 140301",
+        "coordinates": null,
+        "googleMapLink": "https://maps.google.com/?q=HLV+film+city+road+bhukhri+Kharar+Punjab"
+      },
+      {
+        "name": "Mohali Center",
+        "address": "72, Sarovar Path, Phase 7, Sector 61, Sahibzada Ajit Singh Nagar, Punjab 160062",
+        "coordinates": "30°42'14.7\"N 76°43'34.0\"E",
+        "googleMapLink": "https://maps.google.com/?q=30.704083,76.726111"
+      },
+      {
+        "name": "Chandigarh Center",
+        "address": "SCO 1004, Sector 22B, Sector 17, Chandigarh, 160022",
+        "coordinates": "30°43'43.9\"N 76°46'54.3\"E",
+        "googleMapLink": "https://maps.google.com/?q=30.728861,76.781750"
+      }
+    ],
+    "city": "Tricity",
+    "state": "Punjab & Chandigarh",
     "pincode": "140301",
-    "googleMapLink": "https://maps.google.com/?q=Kharar,Punjab",
+    "googleMapLink": "https://maps.google.com/?q=Chandigarh+Mohali+Panchkula",
     "serviceAreas": [
-      "Kharar",
-      "Mohali",
       "Chandigarh",
+      "Mohali",
       "Panchkula",
+      "Kharar",
       "Zirakpur",
       "Kurali"
-    ]
+    ],
+    "tricityDescription": "Chandigarh, Mohali, and Panchkula are collectively known as the Tricity. This term refers to the three cities that form a cohesive urban area, sharing resources, infrastructure, and economic activities."
   },
   "business": {
     "experience": {
