@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Mail } from "lucide-react";
 
@@ -10,6 +11,7 @@ interface HeaderProps {
 export const Header = ({ onGetStarted }: HeaderProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,26 +44,48 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center gap-3"
-          >
-            <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-lg">T</span>
-            </div>
-            <span className="text-xl font-bold">
-              Tech<span className="text-gradient">Fix Pro</span>
-            </span>
-          </motion.div>
+          <Link to="/">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="flex items-center gap-3"
+            >
+              <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
+                <span className="text-white font-bold text-lg">T</span>
+              </div>
+              <span className="text-xl font-bold">
+                Tech<span className="text-gradient">Fix Pro</span>
+              </span>
+            </motion.div>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
+            <Link 
+              to="/about"
+              className={`font-medium transition-colors ${
+                location.pathname === '/about' 
+                  ? 'text-primary' 
+                  : 'text-foreground hover:text-primary'
+              }`}
+            >
+              About
+            </Link>
             <button 
               onClick={() => scrollToSection("services")}
               className="text-foreground hover:text-primary transition-colors font-medium"
             >
               Services
             </button>
+            <Link 
+              to="/contact"
+              className={`font-medium transition-colors ${
+                location.pathname === '/contact' 
+                  ? 'text-primary' 
+                  : 'text-foreground hover:text-primary'
+              }`}
+            >
+              Contact
+            </Link>
             <button 
               onClick={() => scrollToSection("service-form")}
               className="text-foreground hover:text-primary transition-colors font-medium"
@@ -112,12 +136,34 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
             className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-md"
           >
             <div className="py-6 space-y-4">
+              <Link 
+                to="/about"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block w-full text-left py-2 font-medium transition-colors ${
+                  location.pathname === '/about' 
+                    ? 'text-primary' 
+                    : 'text-foreground hover:text-primary'
+                }`}
+              >
+                About
+              </Link>
               <button 
                 onClick={() => scrollToSection("services")}
                 className="block w-full text-left py-2 text-foreground hover:text-primary transition-colors font-medium"
               >
                 Services
               </button>
+              <Link 
+                to="/contact"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block w-full text-left py-2 font-medium transition-colors ${
+                  location.pathname === '/contact' 
+                    ? 'text-primary' 
+                    : 'text-foreground hover:text-primary'
+                }`}
+              >
+                Contact
+              </Link>
               <button 
                 onClick={() => scrollToSection("service-form")}
                 className="block w-full text-left py-2 text-foreground hover:text-primary transition-colors font-medium"

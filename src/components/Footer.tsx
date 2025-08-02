@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Clock, Star } from "lucide-react";
 
 export const Footer = () => {
@@ -134,6 +135,8 @@ export const Footer = () => {
             <div className="space-y-2">
               <h4 className="font-medium">Quick Links</h4>
               <ul className="space-y-1 text-sm">
+                <li><Link to="/about" className="text-background/80 hover:text-background transition-colors">About Us</Link></li>
+                <li><Link to="/contact" className="text-background/80 hover:text-background transition-colors">Contact</Link></li>
                 <li><a href="#service-form" className="text-background/80 hover:text-background transition-colors">Get Quote</a></li>
                 <li><a href="#services" className="text-background/80 hover:text-background transition-colors">Services</a></li>
                 <li><span className="text-background/80">Privacy Policy</span></li>
