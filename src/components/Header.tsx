@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Mail } from "lucide-react";
+import { config } from "@/config/site-config";
 
 interface HeaderProps {
   onGetStarted: () => void;
@@ -50,11 +51,9 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               className="flex items-center gap-3"
             >
               <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-lg">T</span>
+                <span className="text-white font-bold text-lg">C</span>
               </div>
-              <span className="text-xl font-bold">
-                Tech<span className="text-gradient">Fix Pro</span>
-              </span>
+              <span className="text-xl font-bold">{config.site.name}</span>
             </motion.div>
           </Link>
 
@@ -100,11 +99,11 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
             <div className="flex items-center gap-6 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4" />
-                <span>(555) 123-TECH</span>
+                <span>{config.contact.phone}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4" />
-                <span>repair@techfixpro.com</span>
+                <span>{config.contact.email}</span>
               </div>
             </div>
           </nav>
@@ -188,11 +187,11 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               <div className="space-y-2 pt-4 border-t border-border/30">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Phone className="w-4 h-4" />
-                  <span>(555) 123-TECH</span>
+                  <span>{config.contact.phone}</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Mail className="w-4 h-4" />
-                  <span>repair@techfixpro.com</span>
+                  <span>{config.contact.email}</span>
                 </div>
               </div>
 

@@ -1,0 +1,50 @@
+{
+  "site": {
+    "name": "Click All Done",
+    "tagline": "Professional Device Repair Services",
+    "description": "Expert repair services for laptops, mobile phones, tablets, and other electronic devices with door-to-door service available."
+  },
+  "contact": {
+    "phone": "+91 7009270436",
+    "whatsapp": "+91 7009270436",
+    "email": "Clickalldoneindia@gmail.com",
+    "businessHours": {
+      "weekdays": "9:00 AM - 7:00 PM",
+      "saturday": "10:00 AM - 6:00 PM",
+      "sunday": "12:00 PM - 5:00 PM"
+    }
+  },
+  "services": {
+    "laptop": {
+      "name": "Laptop Repair",
+      "description": "Professional laptop repair services",
+      "image": "/src/assets/laptop-repair.jpg"
+    },
+    "mobile": {
+      "name": "Mobile Phone Repair",
+      "description": "Expert mobile phone repair services",
+      "image": "/src/assets/mobile-repair.jpg"
+    },
+    "tablet": {
+      "name": "Tablet Repair",
+      "description": "Reliable tablet repair services",
+      "image": "/src/assets/tablet-repair.jpg"
+    },
+    "doorToDoor": {
+      "name": "Door-to-Door Service",
+      "description": "Convenient door-to-door repair service",
+      "highlighted": true
+    }
+  },
+  "social": {
+    "facebook": "https://facebook.com/clickalldone",
+    "instagram": "https://instagram.com/clickalldone",
+    "twitter": "https://twitter.com/clickalldone"
+  },
+  "email": {
+    "service": "gmail",
+    "from": "Clickalldoneindia@gmail.com",
+    "to": "Clickalldoneindia@gmail.com",
+    "subject": "New Service Request - {{deviceType}}"
+  }
+}
