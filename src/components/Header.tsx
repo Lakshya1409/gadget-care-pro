@@ -35,10 +35,10 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "bg-background/95 backdrop-blur-md shadow-card border-b border-border/50" 
-          : "bg-transparent"
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-background/95 backdrop-blur-md shadow-card border-b border-border/50"
+          : "bg-background/80 backdrop-blur-sm"
       }`}
     >
       <div className="container mx-auto px-6">
@@ -60,34 +60,39 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
-            <Link 
+            <Link
               to="/about"
               className={`font-medium transition-colors ${
-                location.pathname === '/about' 
-                  ? 'text-primary' 
-                  : 'text-foreground hover:text-primary'
+                location.pathname === "/about"
+                  ? "text-primary"
+                  : "text-foreground hover:text-primary"
               }`}
             >
               About
             </Link>
-            <button 
-              onClick={() => scrollToSection("services")}
-              className="text-foreground hover:text-primary transition-colors font-medium"
-            >
-              Services
-            </button>
-            <Link 
-              to="/contact"
+            <Link
+              to="/services"
               className={`font-medium transition-colors ${
-                location.pathname === '/contact' 
-                  ? 'text-primary' 
-                  : 'text-foreground hover:text-primary'
+                location.pathname === "/services"
+                  ? "text-primary"
+                  : "text-foreground hover:text-primary"
               }`}
             >
-              Contact
+              Services
             </Link>
-            <button 
-              onClick={() => scrollToSection("service-form")}
+            <Link
+              to="/door-to-door"
+              className={`font-medium transition-colors ${
+                location.pathname === "/door-to-door"
+                  ? "text-primary"
+                  : "text-foreground hover:text-primary"
+              }`}
+            >
+              Door-to-Door
+            </Link>
+
+            <button
+              onClick={onGetStarted}
               className="text-foreground hover:text-primary transition-colors font-medium"
             >
               Get Quote
@@ -136,41 +141,50 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
             className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-md"
           >
             <div className="py-6 space-y-4">
-              <Link 
+              <Link
                 to="/about"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`block w-full text-left py-2 font-medium transition-colors ${
-                  location.pathname === '/about' 
-                    ? 'text-primary' 
-                    : 'text-foreground hover:text-primary'
+                  location.pathname === "/about"
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
                 }`}
               >
                 About
               </Link>
-              <button 
-                onClick={() => scrollToSection("services")}
-                className="block w-full text-left py-2 text-foreground hover:text-primary transition-colors font-medium"
-              >
-                Services
-              </button>
-              <Link 
-                to="/contact"
+              <Link
+                to="/services"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`block w-full text-left py-2 font-medium transition-colors ${
-                  location.pathname === '/contact' 
-                    ? 'text-primary' 
-                    : 'text-foreground hover:text-primary'
+                  location.pathname === "/services"
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
                 }`}
               >
-                Contact
+                Services
               </Link>
-              <button 
-                onClick={() => scrollToSection("service-form")}
+              <Link
+                to="/door-to-door"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`block w-full text-left py-2 font-medium transition-colors ${
+                  location.pathname === "/door-to-door"
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
+                }`}
+              >
+                Door-to-Door
+              </Link>
+
+              <button
+                onClick={() => {
+                  onGetStarted();
+                  setIsMobileMenuOpen(false);
+                }}
                 className="block w-full text-left py-2 text-foreground hover:text-primary transition-colors font-medium"
               >
                 Get Quote
               </button>
-              
+
               <div className="space-y-2 pt-4 border-t border-border/30">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Phone className="w-4 h-4" />

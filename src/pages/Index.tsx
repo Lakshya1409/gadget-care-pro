@@ -4,8 +4,10 @@ import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { ServiceForm } from "@/components/ServiceForm";
 import { Footer } from "@/components/Footer";
+import { useScrollToTop } from "@/hooks/use-scroll-to-top";
 
 const Index = () => {
+  useScrollToTop();
   const [showServiceForm, setShowServiceForm] = useState(false);
 
   const handleGetStarted = () => {
