@@ -48,11 +48,6 @@ export interface SiteConfig {
     from: string;
     to: string;
     subject: string;
-    emailjs: {
-      serviceId: string;
-      templateId: string;
-      userId: string;
-    };
   };
   location: {
     name: string;

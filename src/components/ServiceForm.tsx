@@ -115,8 +115,10 @@ export const ServiceForm = ({
   // Send email via EmailJS
   const sendEmail = async (formData: any) => {
     try {
-      // EmailJS configuration from config
-      const { serviceId, templateId, userId } = config.email.emailjs;
+      // EmailJS configuration from environment variables
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const userId = import.meta.env.VITE_EMAILJS_USER_ID;
 
       const templateParams = {
         name: formData.name,
