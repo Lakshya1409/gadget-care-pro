@@ -22,7 +22,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
           className="w-full h-full object-cover"
           style={{ imageRendering: 'auto', backfaceVisibility: 'hidden' }}
         />
-        {/* Removed gradient overlay for cleaner image display */}
+        {/* No overlay - keeping image crisp */}
       </div>
 
       {/* Floating Elements with Reduced Opacity */}
@@ -65,7 +65,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 1 }}
-            className="text-4xl md:text-6xl font-bold mb-6 leading-tight"
+            className="text-4xl md:text-6xl font-bold mb-6 leading-tight drop-shadow-lg"
           >
             <span className="text-gradient block">{config.site.tagline}</span>
           </motion.h1>
@@ -75,7 +75,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-lg md:text-xl text-black mb-8 max-w-2xl mx-auto leading-relaxed"
+            className="text-lg md:text-xl text-black mb-8 max-w-2xl mx-auto leading-relaxed drop-shadow-lg"
           >
             Fast, reliable repair services for laptops, mobiles, and tablets.
             Expert technicians, professional quality.{" "}
@@ -97,7 +97,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1.1 + index * 0.1, duration: 0.4 }}
-                className="flex items-center gap-2 bg-white/50 px-3 py-2 rounded-full border border-black/50"
+                className="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-full border border-black/50 drop-shadow-md"
               >
                 <CheckCircle className="w-4 h-4 text-success" />
                 <span className="text-sm font-medium">{feature}</span>

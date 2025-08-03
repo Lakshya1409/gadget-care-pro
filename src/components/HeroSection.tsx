@@ -50,7 +50,8 @@ export const HeroSection = ({
             }}
           />
         )}
-        {/* Removed gradient overlay for cleaner image display */}
+        {/* Subtle overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/20" />
       </div>
 
       <div className="relative z-10 container mx-auto px-6">
@@ -65,13 +66,13 @@ export const HeroSection = ({
               {badge}
             </Badge>
           )}
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight drop-shadow-lg">
             {title}
             {subtitle && (
               <span className="text-gradient block">{subtitle}</span>
             )}
           </h1>
-          <p className="text-xl text-blue-800/90 leading-relaxed max-w-2xl mx-auto mb-8">
+          <p className="text-xl text-white font-medium leading-relaxed max-w-2xl mx-auto mb-8 drop-shadow-lg">
             {description}
           </p>
           {children}
