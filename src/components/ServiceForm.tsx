@@ -267,7 +267,7 @@ export const ServiceForm = ({
             </div>
             <p className="text-sm text-muted-foreground text-center mt-3">
               {serviceType === "normal"
-                ? "Visit our service center"
+                ? "Visit our collection point"
                 : "We'll pick up and deliver your device"}
             </p>
           </motion.div>
@@ -489,7 +489,7 @@ export const ServiceForm = ({
                     >
                       <div className="space-y-2">
                         <Label htmlFor="serviceCenter">
-                          Preferred Service Center *
+                          Preferred Collection (Drop-off) Point *
                         </Label>
                         <Select
                           value={formData.serviceCenter}
@@ -502,7 +502,7 @@ export const ServiceForm = ({
                               errors.serviceCenter ? "border-red-500" : ""
                             }
                           >
-                            <SelectValue placeholder="Select a service center" />
+                            <SelectValue placeholder="Select a collection point" />
                           </SelectTrigger>
                           <SelectContent>
                             {config.location.addresses.map((center) => (
