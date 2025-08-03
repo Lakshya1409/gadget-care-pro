@@ -97,7 +97,7 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
             >
               Get Quote
             </button>
-            <div className="flex items-center gap-6 text-sm text-muted-foreground">
+            <div className="flex items-center gap-6 text-sm text-black">
               <a
                 href={`tel:${config.contact.phone}`}
                 className="flex items-center gap-2 hover:text-primary transition-colors"
@@ -194,14 +194,14 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               <div className="space-y-2 pt-4 border-t border-border/30">
                 <a
                   href={`tel:${config.contact.phone}`}
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="flex items-center gap-2 text-sm text-black hover:text-primary transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                   <span>{config.contact.phone}</span>
                 </a>
                 <a
                   href={`mailto:${config.contact.email}`}
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="flex items-center gap-2 text-sm text-black hover:text-primary transition-colors"
                 >
                   <Mail className="w-4 h-4" />
                   <span>{config.contact.email}</span>

@@ -73,6 +73,7 @@ export const ServiceForm = ({
     if (!formData.contact.trim()) {
       newErrors.contact = "Contact number is required";
     } else if (
+      // eslint-disable-next-line no-useless-escape
       !/^[\+]?[1-9][\d]{0,15}$/.test(formData.contact.replace(/\s/g, ""))
     ) {
       newErrors.contact = "Please enter a valid phone number";
@@ -95,16 +96,17 @@ export const ServiceForm = ({
       newErrors.description = "Description must be at least 10 characters";
     }
 
+    // In-Store service center validation
+    if (serviceType === "normal" && !formData.serviceCenter) {
+      newErrors.serviceCenter = "Please select a location";
+    }
+
     // Pick and Drop specific validations
     if (serviceType === "pickAndDrop") {
       if (!formData.address.trim()) {
         newErrors.address = "Address is required for pick and drop service";
       } else if (formData.address.trim().length < 10) {
         newErrors.address = "Please provide a complete address";
-      }
-
-      if (!formData.serviceCenter) {
-        newErrors.serviceCenter = "Please select a service center";
       }
     }
 
@@ -113,6 +115,7 @@ export const ServiceForm = ({
   };
 
   // Send email via EmailJS
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const sendEmail = async (formData: any) => {
     try {
       // EmailJS configuration from environment variables
@@ -225,7 +228,7 @@ export const ServiceForm = ({
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
               Request <span className="text-gradient">Service Quote</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-black max-w-2xl mx-auto">
               Get a free diagnostic and quote for your device repair. Our
               experts will review your request and contact you promptly.
             </p>
@@ -246,7 +249,7 @@ export const ServiceForm = ({
                 className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-md transition-all ${
                   serviceType === "normal"
                     ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-black hover:text-foreground"
                 }`}
               >
                 <Store className="w-4 h-4" />
@@ -258,14 +261,14 @@ export const ServiceForm = ({
                 className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-md transition-all ${
                   serviceType === "pickAndDrop"
                     ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
+                    : "text-black hover:text-foreground"
                 }`}
               >
                 <Truck className="w-4 h-4" />
                 <span className="font-medium">Pick & Drop Service</span>
               </button>
             </div>
-            <p className="text-sm text-muted-foreground text-center mt-3">
+            <p className="text-sm text-black text-center mt-3">
               {serviceType === "normal"
                 ? "Visit our collection point"
                 : "We'll pick up and deliver your device"}
@@ -296,7 +299,7 @@ export const ServiceForm = ({
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="font-medium text-sm sm:text-base">Phone</p>
-                      <p className="text-muted-foreground text-xs sm:text-sm break-all">
+                      <p className="text-black text-xs sm:text-sm break-all">
                         {config.contact.phone}
                       </p>
                     </div>
@@ -311,7 +314,7 @@ export const ServiceForm = ({
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="font-medium text-sm sm:text-base">Email</p>
-                      <p className="text-muted-foreground text-xs sm:text-sm break-all">
+                      <p className="text-black text-xs sm:text-sm break-all">
                         {config.contact.email}
                       </p>
                     </div>
@@ -330,7 +333,7 @@ export const ServiceForm = ({
                       <p className="font-medium text-sm sm:text-base">
                         WhatsApp
                       </p>
-                      <p className="text-muted-foreground text-xs sm:text-sm break-all">
+                      <p className="text-black text-xs sm:text-sm break-all">
                         {config.contact.phone}
                       </p>
                     </div>
@@ -450,7 +453,12 @@ export const ServiceForm = ({
                         >
                           <SelectValue placeholder="Select device type" />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent
+                          position="popper"
+                          side="bottom"
+                          align="start"
+                          className="z-[9999]"
+                        >
                           <SelectItem value="laptop">Laptop</SelectItem>
                           <SelectItem value="mobile">Mobile Phone</SelectItem>
                           <SelectItem value="tablet">Tablet</SelectItem>
@@ -478,6 +486,103 @@ export const ServiceForm = ({
                     </div>
                   </div>
 
+                  {/* In-Store Service Center Selection */}
+                  {serviceType === "normal" && (
+                    <div className="space-y-2">
+                      <Label htmlFor="serviceCenter">
+                        Preferred Location *
+                      </Label>
+                      <Select
+                        value={formData.serviceCenter}
+                        onValueChange={(value) =>
+                          handleInputChange("serviceCenter", value)
+                        }
+                      >
+                        <SelectTrigger
+                          className={
+                            errors.serviceCenter ? "border-red-500" : ""
+                          }
+                        >
+                          <SelectValue placeholder="Select a location" />
+                        </SelectTrigger>
+                        <SelectContent
+                          position="popper"
+                          side="bottom"
+                          align="start"
+                          className="max-h-[300px] overflow-y-auto z-[9999]"
+                          style={{
+                            width: "var(--radix-select-trigger-width)",
+                          }}
+                        >
+                          {config.location.addresses.map((center) => (
+                            <SelectItem key={center.name} value={center.name}>
+                              <div className="flex flex-col w-full">
+                                <div className="font-medium text-sm">
+                                  {center.name}
+                                </div>
+                              </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      {errors.serviceCenter && (
+                        <div className="flex items-center gap-1 text-red-500 text-sm">
+                          <AlertCircle className="w-3 h-3" />
+                          {errors.serviceCenter}
+                        </div>
+                      )}
+
+                      {/* Service Center Details and Map Button */}
+                      {formData.serviceCenter && (
+                        <div className="mt-3 p-3 bg-muted/50 rounded-lg">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex-1">
+                              <h4 className="font-medium text-sm mb-1">
+                                {formData.serviceCenter}
+                              </h4>
+                              <p className="text-xs text-black leading-relaxed">
+                                {
+                                  config.location.addresses.find(
+                                    (center) =>
+                                      center.name === formData.serviceCenter
+                                  )?.address
+                                }
+                              </p>
+                              {config.location.addresses.find(
+                                (center) =>
+                                  center.name === formData.serviceCenter
+                              )?.coordinates && (
+                                <p className="text-xs text-black mt-1">
+                                  📍{" "}
+                                  {
+                                    config.location.addresses.find(
+                                      (center) =>
+                                        center.name === formData.serviceCenter
+                                    )?.coordinates
+                                  }
+                                </p>
+                              )}
+                            </div>
+                            <a
+                              href={
+                                config.location.addresses.find(
+                                  (center) =>
+                                    center.name === formData.serviceCenter
+                                )?.googleMapLink
+                              }
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors bg-primary/10 hover:bg-primary/20 px-2 py-1 rounded"
+                            >
+                              <MapPin className="w-3 h-3" />
+                              View Map
+                            </a>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
                   {/* Pick and Drop Specific Fields */}
                   {serviceType === "pickAndDrop" && (
                     <motion.div
@@ -487,97 +592,6 @@ export const ServiceForm = ({
                       transition={{ duration: 0.3 }}
                       className="space-y-6 border-t pt-6"
                     >
-                      <div className="space-y-2">
-                        <Label htmlFor="serviceCenter">
-                          Preferred Collection (Drop-off) Point *
-                        </Label>
-                        <Select
-                          value={formData.serviceCenter}
-                          onValueChange={(value) =>
-                            handleInputChange("serviceCenter", value)
-                          }
-                        >
-                          <SelectTrigger
-                            className={
-                              errors.serviceCenter ? "border-red-500" : ""
-                            }
-                          >
-                            <SelectValue placeholder="Select a collection point" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {config.location.addresses.map((center) => (
-                              <SelectItem key={center.name} value={center.name}>
-                                <div className="flex items-center justify-between w-full">
-                                  <div className="flex-1">
-                                    <div className="font-medium">
-                                      {center.name}
-                                    </div>
-                                    <div className="text-xs text-muted-foreground truncate">
-                                      {center.address}
-                                    </div>
-                                  </div>
-                                </div>
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        {errors.serviceCenter && (
-                          <div className="flex items-center gap-1 text-red-500 text-sm">
-                            <AlertCircle className="w-3 h-3" />
-                            {errors.serviceCenter}
-                          </div>
-                        )}
-
-                        {/* Service Center Details and Map Button */}
-                        {formData.serviceCenter && (
-                          <div className="mt-3 p-3 bg-muted/50 rounded-lg">
-                            <div className="flex items-start justify-between gap-3">
-                              <div className="flex-1">
-                                <h4 className="font-medium text-sm mb-1">
-                                  {formData.serviceCenter}
-                                </h4>
-                                <p className="text-xs text-muted-foreground leading-relaxed">
-                                  {
-                                    config.location.addresses.find(
-                                      (center) =>
-                                        center.name === formData.serviceCenter
-                                    )?.address
-                                  }
-                                </p>
-                                {config.location.addresses.find(
-                                  (center) =>
-                                    center.name === formData.serviceCenter
-                                )?.coordinates && (
-                                  <p className="text-xs text-muted-foreground mt-1">
-                                    📍{" "}
-                                    {
-                                      config.location.addresses.find(
-                                        (center) =>
-                                          center.name === formData.serviceCenter
-                                      )?.coordinates
-                                    }
-                                  </p>
-                                )}
-                              </div>
-                              <a
-                                href={
-                                  config.location.addresses.find(
-                                    (center) =>
-                                      center.name === formData.serviceCenter
-                                  )?.googleMapLink
-                                }
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors bg-primary/10 hover:bg-primary/20 px-2 py-1 rounded"
-                              >
-                                <MapPin className="w-3 h-3" />
-                                View Map
-                              </a>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
                       <div className="space-y-2">
                         <Label htmlFor="address">Pickup Address *</Label>
                         <Textarea
@@ -596,7 +610,7 @@ export const ServiceForm = ({
                             {errors.address}
                           </div>
                         )}
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-black">
                           We provide pickup and delivery service across Tricity
                           ({config.location.serviceAreas.slice(0, 3).join(", ")}
                           ) and nearby areas.
@@ -664,14 +678,14 @@ export const ServiceForm = ({
                   </div>
 
                   <div className="space-y-2 pt-2">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-2 text-sm text-black">
                       <CheckCircle className="w-4 h-4 text-success" />
                       <span>
                         We typically respond within 2 hours during business
                         hours
                       </span>
                     </div>
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-xs text-black">
                       Your information is secure and will only be used to
                       contact you regarding your service request.
                     </div>
