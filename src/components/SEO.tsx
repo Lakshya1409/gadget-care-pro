@@ -161,7 +161,7 @@ const updateSchemaMarkup = (
       description:
         "Professional laptop repair, mobile repair, and tablet repair services in Tricity (Chandigarh, Mohali, Panchkula)",
       url: "https://clickalldone.com",
-      telephone: config.contact.phone,
+
       email: config.contact.email,
       address: {
         "@type": "PostalAddress",
