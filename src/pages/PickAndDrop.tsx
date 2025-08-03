@@ -196,7 +196,7 @@ const PickAndDrop = () => {
               Why Choose Our{" "}
               <span className="text-gradient">Pick and Drop</span> Service?
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-xl text-black max-w-3xl mx-auto">
               Experience the ultimate convenience with our professional mobile
               repair service designed to fit your busy lifestyle.
             </p>
@@ -218,7 +218,7 @@ const PickAndDrop = () => {
                   <h3 className="text-xl font-semibold mb-3">
                     {feature.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-black leading-relaxed">
                     {feature.description}
                   </p>
                 </Card>
@@ -241,7 +241,7 @@ const PickAndDrop = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Service <span className="text-gradient">Areas</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-xl text-black max-w-3xl mx-auto">
               We provide pick and drop service across the Tricity (
               {config.location.serviceAreas.slice(0, 3).join(", ")}) and nearby
               areas including {config.location.serviceAreas.slice(3).join(", ")}
@@ -282,7 +282,7 @@ const PickAndDrop = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               How Our <span className="text-gradient">Pick and Drop</span> Works
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-xl text-black max-w-3xl mx-auto">
               Simple, convenient, and professional - here's how our service
               works from start to finish.
             </p>
@@ -307,9 +307,7 @@ const PickAndDrop = () => {
                   <step.icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {step.description}
-                </p>
+                <p className="text-black leading-relaxed">{step.description}</p>
               </motion.div>
             ))}
           </div>
@@ -329,7 +327,7 @@ const PickAndDrop = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               What Our <span className="text-gradient">Customers</span> Say
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-xl text-black max-w-3xl mx-auto">
               Don't just take our word for it - hear from satisfied customers
               who've experienced our pick and drop service.
             </p>
@@ -353,13 +351,13 @@ const PickAndDrop = () => {
                       />
                     ))}
                   </div>
-                  <p className="text-muted-foreground mb-4 leading-relaxed">
+                  <p className="text-black mb-4 leading-relaxed">
                     "{testimonial.comment}"
                   </p>
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-semibold">{testimonial.name}</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-black">
                         {testimonial.location}
                       </p>
                     </div>
@@ -385,7 +383,7 @@ const PickAndDrop = () => {
               Ready for <span className="text-gradient">Convenient</span>{" "}
               Repair?
             </h2>
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
+            <p className="text-xl text-black mb-8 leading-relaxed">
               Book your pick and drop service today and experience the ultimate
               convenience in tech repair. Our team is ready to come to you!
             </p>

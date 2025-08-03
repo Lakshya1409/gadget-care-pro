@@ -198,7 +198,7 @@ const Services = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Device <span className="text-gradient">Repair Services</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-xl text-black max-w-3xl mx-auto">
               Professional repair services for all your tech devices with
               professional quality and fast turnaround times.
             </p>
@@ -237,7 +237,7 @@ const Services = () => {
 
                   <div className="p-6">
                     <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-                    <p className="text-muted-foreground mb-6 leading-relaxed">
+                    <p className="text-black mb-6 text-xl leading-relaxed">
                       {service.description}
                     </p>
 
@@ -245,7 +245,7 @@ const Services = () => {
                       {service.features.map((feature) => (
                         <div
                           key={feature}
-                          className="flex items-center gap-2 text-sm"
+                          className="flex items-center gap-2 text-lg md:text-base"
                         >
                           <CheckCircle className="w-4 h-4 text-primary" />
                           <span>{feature}</span>
@@ -287,7 +287,7 @@ const Services = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               We Come to <span className="text-gradient">You!</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-xl text-black max-w-3xl mx-auto">
               Can't make it to our shop? No problem! Our pick and drop service
               brings professional tech repair right to your doorstep.
             </p>
@@ -303,7 +303,7 @@ const Services = () => {
               <h3 className="text-2xl font-bold mb-6">
                 Convenient Pick and Drop Repair Service
               </h3>
-              <div className="space-y-6 text-muted-foreground leading-relaxed">
+              <div className="space-y-6 text-black leading-relaxed">
                 <p>
                   We understand that life gets busy and you can't always bring
                   your devices to us. That's why we offer our popular pick and
@@ -370,7 +370,7 @@ const Services = () => {
                     <h3 className="text-lg font-semibold mb-3">
                       {feature.title}
                     </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <p className="text-black text-sm leading-relaxed">
                       {feature.description}
                     </p>
                   </Card>
@@ -395,7 +395,7 @@ const Services = () => {
               Why Choose{" "}
               <span className="text-gradient">{config.site.name}</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-black max-w-2xl mx-auto">
               We're committed to providing the best tech repair experience
               possible.
             </p>
@@ -415,7 +415,7 @@ const Services = () => {
                   <item.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                <p className="text-muted-foreground">{item.description}</p>
+                <p className="text-black">{item.description}</p>
               </motion.div>
             ))}
           </div>
@@ -435,7 +435,7 @@ const Services = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Ready to Get Your Device Fixed?
             </h2>
-            <p className="text-xl text-muted-foreground mb-8">
+            <p className="text-xl text-black mb-8">
               Book your repair today and experience our professional service.
               Available both in-store and pick and drop.
             </p>

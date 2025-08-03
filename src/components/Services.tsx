@@ -106,7 +106,7 @@ export const Services = ({
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Our <span className="text-gradient">Expert Services</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-xl text-black max-w-3xl mx-auto">
             Professional repair services for all your tech devices with
             professional quality and fast turnaround times.
           </p>
@@ -143,7 +143,7 @@ export const Services = ({
 
                 <div className="flex-1 flex flex-col">
                   <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                  <p className="text-black text-xl md:text-lg mb-6 leading-relaxed">
                     {service.description}
                   </p>
 
@@ -151,9 +151,9 @@ export const Services = ({
                     {service.features.map((feature) => (
                       <div
                         key={feature}
-                        className="flex items-center gap-2 text-sm"
+                        className="flex text-black font-normal items-center gap-2 text-lg md:text-base"
                       >
-                        <div className="w-2 h-2 bg-primary rounded-full" />
+                        <div className="w-3 h-3 md:w-2 md:h-2 bg-primary rounded-full" />
                         <span>{feature}</span>
                       </div>
                     ))}
@@ -165,7 +165,7 @@ export const Services = ({
                     onClick={onBookService}
                     variant="outline"
                     size="sm"
-                    className="hover:bg-primary hover:text-primary-foreground transition-colors"
+                    className="hover:bg-primary hover:text-primary-foreground text-base md:text-sm font-semibold transition-colors"
                   >
                     Book Now
                   </Button>
@@ -196,7 +196,7 @@ export const Services = ({
                 <benefit.icon className="w-8 h-8 text-white" />
               </div>
               <h3 className="text-xl font-semibold mb-2">{benefit.title}</h3>
-              <p className="text-muted-foreground">{benefit.description}</p>
+              <p className="text-black">{benefit.description}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -216,27 +216,22 @@ export const Services = ({
                   <Truck className="w-8 h-8 text-primary" />
                   <h3 className="text-2xl font-bold">Pick and Drop Service</h3>
                 </div>
-                <p className="text-lg text-muted-foreground mb-6">
+                <p className="text-lg text-black mb-6">
                   Can't make it to our shop? No problem! Our pick and drop
                   service brings professional tech repair right to your doorstep
                   with the same professional quality.
                 </p>
                 <div className="space-y-3 mb-8">
                   <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary rounded-full" />
                     <span>
                       Free pickup and delivery across Tricity (
                       {config.location.serviceAreas.slice(0, 3).join(", ")})
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary rounded-full" />
                     <span>
                       Flexible scheduling - early morning, evening, weekends
                     </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary rounded-full" />
                   </div>
                 </div>
                 <Button
@@ -251,7 +246,7 @@ export const Services = ({
                   <Truck className="w-16 h-16 text-white" />
                 </div>
                 <h4 className="text-xl font-semibold mb-2">We Come to You!</h4>
-                <p className="text-muted-foreground">
+                <p className="text-black">
                   Professional tech repair at your convenience
                 </p>
               </div>

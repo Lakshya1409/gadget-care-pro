@@ -106,9 +106,7 @@ const About = () => {
                 <div className="text-3xl md:text-4xl font-bold text-gradient mb-2">
                   {stat.number}
                 </div>
-                <div className="text-muted-foreground text-sm">
-                  {stat.label}
-                </div>
+                <div className="text-black text-sm">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -126,7 +124,7 @@ const About = () => {
               transition={{ duration: 0.8 }}
             >
               <h2 className="text-3xl md:text-4xl font-bold mb-6">Our Story</h2>
-              <div className="space-y-6 text-muted-foreground leading-relaxed">
+              <div className="space-y-6 text-black leading-relaxed">
                 <p>
                   {config.site.name} was founded with a simple mission: to
                   provide honest, reliable, and fast tech repair services to our
@@ -170,7 +168,7 @@ const About = () => {
                     <h3 className="text-lg font-semibold mb-3">
                       {value.title}
                     </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <p className="text-black text-sm leading-relaxed">
                       {value.description}
                     </p>
                   </Card>
@@ -194,7 +192,7 @@ const About = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Meet Our <span className="text-gradient">Expert Team</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-black max-w-2xl mx-auto">
               Our certified technicians bring years of experience and passion
               for technology.
             </p>
@@ -220,9 +218,7 @@ const About = () => {
                   </div>
                   <h3 className="text-xl font-semibold mb-2">{member.name}</h3>
                   <p className="text-primary font-medium mb-2">{member.role}</p>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {member.experience}
-                  </p>
+                  <p className="text-sm text-black mb-4">{member.experience}</p>
                   <div className="space-y-1">
                     <Badge variant="secondary" className="text-xs">
                       {member.specialization}
