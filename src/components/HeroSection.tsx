@@ -43,10 +43,14 @@ export const HeroSection = ({
             src={backgroundImage}
             alt="Hero background"
             className="w-full h-full object-cover transition-opacity duration-500"
-            style={{ opacity: imageLoaded ? 1 : 0 }}
+            style={{
+              opacity: imageLoaded ? 1 : 0,
+              imageRendering: 'auto',
+              backfaceVisibility: 'hidden'
+            }}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-primary/20" />
+        {/* Removed gradient overlay for cleaner image display */}
       </div>
 
       <div className="relative z-10 container mx-auto px-6">
@@ -54,7 +58,7 @@ export const HeroSection = ({
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center max-w-4xl mx-auto"
+          className="text-center text-white max-w-4xl mx-auto"
         >
           {badge && (
             <Badge variant="secondary" className="mb-6">
@@ -67,7 +71,7 @@ export const HeroSection = ({
               <span className="text-gradient block">{subtitle}</span>
             )}
           </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8">
+          <p className="text-xl text-blue-300/90 leading-relaxed max-w-2xl mx-auto mb-8">
             {description}
           </p>
           {children}
