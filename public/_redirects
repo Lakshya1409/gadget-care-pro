@@ -1,1 +1,11 @@
+# Allow static assets to be served directly
+/favicon.svg    /favicon.svg   200
+/favicon.png    /favicon.png   200
+/favicon.jpg    /favicon.jpg   200
+/og-image.jpg   /og-image.jpg  200
+/og-image.png   /og-image.png  200
+/robots.txt     /robots.txt    200
+/sitemap.xml    /sitemap.xml   200
+
+# Catch-all for SPA routing
 /*    /index.html   200 
