@@ -45,13 +45,13 @@ export const HeroSection = ({
             className="w-full h-full object-cover transition-opacity duration-500"
             style={{
               opacity: imageLoaded ? 1 : 0,
-              imageRendering: 'auto',
-              backfaceVisibility: 'hidden'
+              imageRendering: "auto",
+              backfaceVisibility: "hidden",
             }}
           />
         )}
-        {/* Subtle overlay for better text readability */}
-        <div className="absolute inset-0 bg-black/20" />
+        {/* Black overlay for text readability */}
+        <div className="absolute inset-0 bg-black/50" />
       </div>
 
       <div className="relative z-10 container mx-auto px-6">
@@ -66,13 +66,13 @@ export const HeroSection = ({
               {badge}
             </Badge>
           )}
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight drop-shadow-lg">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
             {title}
             {subtitle && (
               <span className="text-gradient block">{subtitle}</span>
             )}
           </h1>
-          <p className="text-xl text-white font-medium leading-relaxed max-w-2xl mx-auto mb-8 drop-shadow-lg">
+          <p className="text-xl text-white leading-relaxed max-w-2xl mx-auto mb-8">
             {description}
           </p>
           {children}
@@ -80,4 +80,4 @@ export const HeroSection = ({
       </div>
     </section>
   );
-}; 
+};
