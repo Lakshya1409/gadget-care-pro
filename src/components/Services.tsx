@@ -153,7 +153,7 @@ export const Services = ({
                         key={feature}
                         className="flex text-black font-normal items-center gap-2 text-lg md:text-base"
                       >
-                        <div className="w-2 h-2 bg-primary rounded-full" />
+                        <div className="w-3 h-3 md:w-2 md:h-2 bg-primary rounded-full" />
                         <span>{feature}</span>
                       </div>
                     ))}
@@ -223,20 +223,15 @@ export const Services = ({
                 </p>
                 <div className="space-y-3 mb-8">
                   <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary rounded-full" />
                     <span>
                       Free pickup and delivery across Tricity (
                       {config.location.serviceAreas.slice(0, 3).join(", ")})
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary rounded-full" />
                     <span>
                       Flexible scheduling - early morning, evening, weekends
                     </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary rounded-full" />
                   </div>
                 </div>
                 <Button

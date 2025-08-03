@@ -292,14 +292,14 @@ export const ServiceForm = ({
                 <div className="space-y-3 sm:space-y-4">
                   <a
                     href={`tel:${config.contact.phone}`}
-                    className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
+                    className="flex items-center gap-5 md:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
                   >
                     <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+                      <Phone className="size-7 md:size-4 text-primary" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-medium text-sm sm:text-base">Phone</p>
-                      <p className="text-black text-xs sm:text-sm break-all">
+                      <p className="font-medium text-lg md:text-base">Phone</p>
+                      <p className="text-black text-base md:text-sm break-all">
                         {config.contact.phone}
                       </p>
                     </div>
@@ -307,14 +307,14 @@ export const ServiceForm = ({
 
                   <a
                     href={`mailto:${config.contact.email}`}
-                    className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
+                    className="flex items-center gap-5 md:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
                   >
                     <div className="w-8 h-8 sm:w-10 sm:h-10 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
+                      <Mail className="size-7 md:size-4 text-accent" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-medium text-sm sm:text-base">Email</p>
-                      <p className="text-black text-xs sm:text-sm break-all">
+                      <p className="font-medium text-lg md:text-base">Email</p>
+                      <p className="text-black text-base md:text-sm break-all">
                         {config.contact.email}
                       </p>
                     </div>
@@ -324,16 +324,16 @@ export const ServiceForm = ({
                     href={`https://wa.me/${config.contact.whatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 sm:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
+                    className="flex items-center gap-5 md:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
                   >
                     <div className="w-8 h-8 sm:w-10 sm:h-10 bg-success/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-success" />
+                      <MessageSquare className="size-7 md:size-4 text-success" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-medium text-sm sm:text-base">
+                      <p className="font-medium text-lg md:text-base">
                         WhatsApp
                       </p>
-                      <p className="text-black text-xs sm:text-sm break-all">
+                      <p className="text-black text-base md:text-sm break-all">
                         {config.contact.phone}
                       </p>
                     </div>
@@ -345,7 +345,7 @@ export const ServiceForm = ({
                 <h3 className="text-lg sm:text-xl font-semibold mb-4">
                   Service Hours
                 </h3>
-                <div className="space-y-2 text-xs sm:text-sm">
+                <div className="space-y-2 text-base md:text-sm">
                   <div className="flex justify-between items-center">
                     <span className="flex-shrink-0">Weekdays</span>
                     <span className="font-medium text-right ml-2">
@@ -388,7 +388,7 @@ export const ServiceForm = ({
                           handleInputChange("name", e.target.value)
                         }
                         placeholder="Enter your full name"
-                        className={errors.name ? "border-red-500" : ""}
+                        className={` ${errors.name ? "border-red-500" : ""}`}
                       />
                       {errors.name && (
                         <div className="flex items-center gap-1 text-red-500 text-sm">
@@ -408,7 +408,7 @@ export const ServiceForm = ({
                           handleInputChange("contact", e.target.value)
                         }
                         placeholder="Enter your phone number"
-                        className={errors.contact ? "border-red-500" : ""}
+                        className={` ${errors.contact ? "border-red-500" : ""}`}
                       />
                       {errors.contact && (
                         <div className="flex items-center gap-1 text-red-500 text-sm">
@@ -429,7 +429,7 @@ export const ServiceForm = ({
                         handleInputChange("email", e.target.value)
                       }
                       placeholder="Enter your email address"
-                      className={errors.email ? "border-red-500" : ""}
+                      className={` ${errors.email ? "border-red-500" : ""}`}
                     />
                     {errors.email && (
                       <div className="flex items-center gap-1 text-red-500 text-sm">
@@ -449,7 +449,9 @@ export const ServiceForm = ({
                         }
                       >
                         <SelectTrigger
-                          className={errors.deviceType ? "border-red-500" : ""}
+                          className={` ${
+                            errors.deviceType ? "border-red-500" : ""
+                          }`}
                         >
                           <SelectValue placeholder="Select device type" />
                         </SelectTrigger>
@@ -481,7 +483,8 @@ export const ServiceForm = ({
                         onChange={(e) =>
                           handleInputChange("brandModel", e.target.value)
                         }
-                        placeholder="e.g., iPhone 13, MacBook Pro M1"
+                        placeholder="e.g., iPhone 13, MacBook Air"
+                        className=""
                       />
                     </div>
                   </div>
@@ -499,9 +502,9 @@ export const ServiceForm = ({
                         }
                       >
                         <SelectTrigger
-                          className={
+                          className={` ${
                             errors.serviceCenter ? "border-red-500" : ""
-                          }
+                          }`}
                         >
                           <SelectValue placeholder="Select a location" />
                         </SelectTrigger>
@@ -517,7 +520,7 @@ export const ServiceForm = ({
                           {config.location.addresses.map((center) => (
                             <SelectItem key={center.name} value={center.name}>
                               <div className="flex flex-col w-full">
-                                <div className="font-medium text-sm">
+                                <div className="font-medium text-base">
                                   {center.name}
                                 </div>
                               </div>
@@ -602,7 +605,9 @@ export const ServiceForm = ({
                           }
                           placeholder="Enter your complete address for pickup..."
                           rows={3}
-                          className={errors.address ? "border-red-500" : ""}
+                          className={`text-base ${
+                            errors.address ? "border-red-500" : ""
+                          }`}
                         />
                         {errors.address && (
                           <div className="flex items-center gap-1 text-red-500 text-sm">
@@ -629,7 +634,9 @@ export const ServiceForm = ({
                       }
                       placeholder="Please describe the problem with your device in detail..."
                       rows={4}
-                      className={errors.description ? "border-red-500" : ""}
+                      className={`text-base ${
+                        errors.description ? "border-red-500" : ""
+                      }`}
                     />
                     {errors.description && (
                       <div className="flex items-center gap-1 text-red-500 text-sm">
@@ -643,7 +650,7 @@ export const ServiceForm = ({
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="btn-hero flex-1"
+                      className="btn-hero flex-1 text-base"
                     >
                       {isSubmitting ? (
                         <>
@@ -671,7 +678,7 @@ export const ServiceForm = ({
                       variant="outline"
                       onClick={onClose}
                       disabled={isSubmitting}
-                      className="btn-secondary text-neutral-700"
+                      className="btn-secondary text-neutral-700 text-base"
                     >
                       Cancel
                     </Button>

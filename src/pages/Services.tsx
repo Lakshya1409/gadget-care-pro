@@ -237,7 +237,7 @@ const Services = () => {
 
                   <div className="p-6">
                     <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-                    <p className="text-black mb-6 leading-relaxed">
+                    <p className="text-black mb-6 text-xl leading-relaxed">
                       {service.description}
                     </p>
 
@@ -245,7 +245,7 @@ const Services = () => {
                       {service.features.map((feature) => (
                         <div
                           key={feature}
-                          className="flex items-center gap-2 text-sm"
+                          className="flex items-center gap-2 text-lg md:text-base"
                         >
                           <CheckCircle className="w-4 h-4 text-primary" />
                           <span>{feature}</span>
