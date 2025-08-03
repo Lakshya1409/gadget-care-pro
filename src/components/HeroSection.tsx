@@ -71,7 +71,7 @@ export const HeroSection = ({
               <span className="text-gradient block">{subtitle}</span>
             )}
           </h1>
-          <p className="text-xl text-blue-300/90 leading-relaxed max-w-2xl mx-auto mb-8">
+          <p className="text-xl text-blue-800/90 leading-relaxed max-w-2xl mx-auto mb-8">
             {description}
           </p>
           {children}
