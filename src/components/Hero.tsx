@@ -10,7 +10,7 @@ interface HeroProps {
 }
 
 export const Hero = ({ onGetStarted }: HeroProps) => {
-  const features = ["Expert Technicians", "Same-Day Service"];
+  const features = ["Expert Technicians", "Same-Day Service", "High Quality Service"];
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -20,8 +20,9 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
           src={heroBg}
           alt="Tech repair workshop"
           className="w-full h-full object-cover"
+          style={{ imageRendering: 'auto', backfaceVisibility: 'hidden' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/70 to-primary/20" />
+        {/* Removed gradient overlay for cleaner image display */}
       </div>
 
       {/* Floating Elements with Reduced Opacity */}
@@ -50,32 +51,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
         }}
         className="absolute top-40 right-20 w-8 h-8 bg-accent/20 rounded-full"
       /> */}
-      <motion.div
-        animate={{
-          y: [0, -25, 0],
-          rotate: [0, 8, 0],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 2,
-        }}
-        className="absolute bottom-32 left-1/4 w-6 h-6 bg-secondary/20 rounded-full"
-      />
-      <motion.div
-        animate={{
-          y: [0, -18, 0],
-          rotate: [0, -6, 0],
-        }}
-        transition={{
-          duration: 7,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 0.5,
-        }}
-        className="absolute bottom-20 right-1/3 w-10 h-10 bg-primary/15 rounded-full"
-      />
+      {/* Removed floating elements for cleaner appearance */}
 
       <div className="relative z-10 container mx-auto px-6 text-center h-full flex items-center justify-center">
         <motion.div
@@ -99,11 +75,11 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed"
+            className="text-lg md:text-xl text-black mb-8 max-w-2xl mx-auto leading-relaxed"
           >
             Fast, reliable repair services for laptops, mobiles, and tablets.
             Expert technicians, professional quality.{" "}
-            <span className="text-primary font-semibold">
+            <span className="text-white font-bold">
               Pick and drop service available!
             </span>
           </motion.p>
@@ -121,7 +97,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1.1 + index * 0.1, duration: 0.4 }}
-                className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-2 rounded-full border border-white/30"
+                className="flex items-center gap-2 bg-white/50 px-3 py-2 rounded-full border border-black/50"
               >
                 <CheckCircle className="w-4 h-4 text-success" />
                 <span className="text-sm font-medium">{feature}</span>

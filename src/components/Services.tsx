@@ -34,7 +34,7 @@ export const Services = ({
         "Screen Replacement",
         "Keyboard Repair",
         "Hardware Upgrade",
-        "Virus Removal",
+        "Keyboard Repair",
       ],
     },
     {
@@ -46,7 +46,7 @@ export const Services = ({
         "Screen Repair",
         "Battery Replacement",
         "Water Damage",
-        "Camera Fix",
+        "Motherboard repair",
       ],
     },
     {
