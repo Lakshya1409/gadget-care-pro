@@ -34,7 +34,7 @@ export const SEO = ({
       metaDescription.setAttribute(
         "content",
         description ||
-          "Click All Done offers professional laptop repair, mobile repair, and tablet repair services in Tricity (Chandigarh, Mohali, Panchkula). Free pick and drop service, 25+ years experience, 1-year warranty."
+          "Click All Done offers professional laptop repair, mobile repair, and tablet repair services in Tricity (Chandigarh, Mohali, Panchkula). Free pick and drop service, 25+ years experience."
       );
     }
 
@@ -44,7 +44,7 @@ export const SEO = ({
       metaKeywords.setAttribute(
         "content",
         keywords ||
-          "laptop repair, mobile repair, tablet repair, computer repair, phone repair, Chandigarh, Mohali, Panchkula, Tricity, pick and drop service, same day repair, professional repair, warranty"
+          "laptop repair, mobile repair, tablet repair, computer repair, phone repair, Chandigarh, Mohali, Panchkula, Tricity, pick and drop service, same day repair, professional repair"
       );
     }
 
@@ -61,12 +61,14 @@ export const SEO = ({
       ogTitle.setAttribute("content", fullTitle);
     }
 
-    const ogDescription = document.querySelector('meta[property="og:description"]');
+    const ogDescription = document.querySelector(
+      'meta[property="og:description"]'
+    );
     if (ogDescription) {
       ogDescription.setAttribute(
         "content",
         description ||
-          "Professional laptop repair, mobile repair, and tablet repair services in Chandigarh, Mohali, Panchkula. Free pick and drop service, 25+ years experience, 1-year warranty."
+          "Professional laptop repair, mobile repair, and tablet repair services in Chandigarh, Mohali, Panchkula. Free pick and drop service, 25+ years experience."
       );
     }
 
@@ -87,17 +89,21 @@ export const SEO = ({
     }
 
     // Update Twitter tags
-    const twitterTitle = document.querySelector('meta[property="twitter:title"]');
+    const twitterTitle = document.querySelector(
+      'meta[property="twitter:title"]'
+    );
     if (twitterTitle) {
       twitterTitle.setAttribute("content", fullTitle);
     }
 
-    const twitterDescription = document.querySelector('meta[property="twitter:description"]');
+    const twitterDescription = document.querySelector(
+      'meta[property="twitter:description"]'
+    );
     if (twitterDescription) {
       twitterDescription.setAttribute(
         "content",
         description ||
-          "Professional laptop repair, mobile repair, and tablet repair services in Chandigarh, Mohali, Panchkula. Free pick and drop service, 25+ years experience, 1-year warranty."
+          "Professional laptop repair, mobile repair, and tablet repair services in Chandigarh, Mohali, Panchkula. Free pick and drop service, 25+ years experience."
       );
     }
 
@@ -107,21 +113,33 @@ export const SEO = ({
       twitterUrl.setAttribute("content", fullUrl);
     }
 
-    const twitterImage = document.querySelector('meta[property="twitter:image"]');
+    const twitterImage = document.querySelector(
+      'meta[property="twitter:image"]'
+    );
     if (twitterImage) {
       twitterImage.setAttribute("content", image);
     }
 
     // Update page-specific schema markup
-    updateSchemaMarkup(title, description, url || `https://clickalldone.com${location.pathname}`);
+    updateSchemaMarkup(
+      title,
+      description,
+      url || `https://clickalldone.com${location.pathname}`
+    );
   }, [title, description, keywords, image, url, type, location.pathname]);
 
   return null; // This component doesn't render anything
 };
 
-const updateSchemaMarkup = (title?: string, description?: string, url?: string) => {
+const updateSchemaMarkup = (
+  title?: string,
+  description?: string,
+  url?: string
+) => {
   // Remove existing schema markup
-  const existingSchema = document.querySelector('script[type="application/ld+json"]');
+  const existingSchema = document.querySelector(
+    'script[type="application/ld+json"]'
+  );
   if (existingSchema) {
     existingSchema.remove();
   }
@@ -130,42 +148,47 @@ const updateSchemaMarkup = (title?: string, description?: string, url?: string) 
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": title || "Click All Done - Best Laptop, Mobile & Tablet Repair Service in Tricity",
-    "description": description || "Professional laptop repair, mobile repair, and tablet repair services in Chandigarh, Mohali, Panchkula. Free pick and drop service, 25+ years experience, 1-year warranty.",
-    "url": url || "https://clickalldone.com",
-    "mainEntity": {
+    name:
+      title ||
+      "Click All Done - Best Laptop, Mobile & Tablet Repair Service in Tricity",
+    description:
+      description ||
+      "Professional laptop repair, mobile repair, and tablet repair services in Chandigarh, Mohali, Panchkula. Free pick and drop service, 25+ years experience.",
+    url: url || "https://clickalldone.com",
+    mainEntity: {
       "@type": "LocalBusiness",
-      "name": "Click All Done",
-      "description": "Professional laptop repair, mobile repair, and tablet repair services in Tricity (Chandigarh, Mohali, Panchkula)",
-      "url": "https://clickalldone.com",
-      "telephone": config.contact.phone,
-      "email": config.contact.email,
-      "address": {
+      name: "Click All Done",
+      description:
+        "Professional laptop repair, mobile repair, and tablet repair services in Tricity (Chandigarh, Mohali, Panchkula)",
+      url: "https://clickalldone.com",
+      telephone: config.contact.phone,
+      email: config.contact.email,
+      address: {
         "@type": "PostalAddress",
-        "streetAddress": config.location.addresses[0].address,
-        "addressLocality": "Kharar",
-        "addressRegion": "Punjab",
-        "postalCode": "140301",
-        "addressCountry": "IN"
+        streetAddress: config.location.addresses[0].address,
+        addressLocality: "Kharar",
+        addressRegion: "Punjab",
+        postalCode: "140301",
+        addressCountry: "IN",
       },
-      "geo": {
+      geo: {
         "@type": "GeoCoordinates",
-        "latitude": 30.7333,
-        "longitude": 76.7794
+        latitude: 30.7333,
+        longitude: 76.7794,
       },
-      "openingHours": "Mo-Su 09:00-21:00",
-      "priceRange": "₹₹",
-      "currenciesAccepted": "INR",
-      "paymentAccepted": "Cash, Credit Card, UPI",
-      "areaServed": config.location.serviceAreas,
-      "aggregateRating": {
+      openingHours: "Mo-Su 09:00-21:00",
+      priceRange: "₹₹",
+      currenciesAccepted: "INR",
+      paymentAccepted: "Cash, Credit Card, UPI",
+      areaServed: config.location.serviceAreas,
+      aggregateRating: {
         "@type": "AggregateRating",
-        "ratingValue": config.business.rating.score,
-        "reviewCount": config.business.rating.reviews,
-        "bestRating": config.business.rating.maxScore,
-        "worstRating": "1"
-      }
-    }
+        ratingValue: config.business.rating.score,
+        reviewCount: config.business.rating.reviews,
+        bestRating: config.business.rating.maxScore,
+        worstRating: "1",
+      },
+    },
   };
 
   // Add the new schema markup
@@ -173,4 +196,4 @@ const updateSchemaMarkup = (title?: string, description?: string, url?: string) 
   script.type = "application/ld+json";
   script.textContent = JSON.stringify(schema);
   document.head.appendChild(script);
-}; 
+};

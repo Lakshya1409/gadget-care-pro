@@ -46,7 +46,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <SEO
         title="Best Laptop, Mobile & Tablet Repair Service in Tricity"
-        description="Click All Done offers professional laptop repair, mobile repair, and tablet repair services in Chandigarh, Mohali, Panchkula. Free pick and drop service, 25+ years experience, 1-year warranty. Same day repair available."
+        description="Click All Done offers professional laptop repair, mobile repair, and tablet repair services in Chandigarh, Mohali, Panchkula. Free pick and drop service, 25+ years experience. Same day repair available."
         keywords="laptop repair Chandigarh, mobile repair Mohali, tablet repair Panchkula, computer repair Tricity, phone repair service, device repair, pick and drop service, same day repair, professional repair"
       />
       <Header onGetStarted={handleGetStarted} />

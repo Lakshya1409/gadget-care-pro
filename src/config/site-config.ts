@@ -69,10 +69,7 @@ export interface SiteConfig {
       years: string;
       label: string;
     };
-    warranty: {
-      duration: string;
-      description: string;
-    };
+
     rating: {
       score: string;
       maxScore: string;
@@ -116,7 +113,7 @@ export const getKhararCenter = () =>
   config.location.addresses.find((addr) => addr.name === "Kharar Center");
 export const getBusinessInfo = () => config.business;
 export const getExperience = () => config.business.experience;
-export const getWarranty = () => config.business.warranty;
+
 export const getRating = () => config.business.rating;
 export const getStats = () => config.business.stats;
 export const getTeam = () => config.business.team;

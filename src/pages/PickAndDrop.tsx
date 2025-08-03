@@ -68,11 +68,7 @@ const PickAndDrop = () => {
       description:
         "Book appointments that fit your schedule - early morning, evening, or weekends.",
     },
-    {
-      icon: Shield,
-      title: "Same Warranty",
-      description: `All pick and drop services come with the same ${config.business.warranty.duration} warranty as in-store repairs.`,
-    },
+
     {
       icon: Wrench,
       title: "Mobile Workshop",

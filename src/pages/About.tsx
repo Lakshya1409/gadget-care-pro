@@ -62,11 +62,7 @@ const About = () => {
       description:
         "We understand your time is valuable. Most repairs completed within 24 hours.",
     },
-    {
-      icon: Shield,
-      title: "Quality Guaranteed",
-      description: `All repairs come with our comprehensive ${config.business.warranty.duration} warranty for your peace of mind.`,
-    },
+
     {
       icon: Users,
       title: "Expert Team",
@@ -79,14 +75,14 @@ const About = () => {
     <div className="min-h-screen bg-background">
       <SEO
         title="About Us - Trusted Tech Repair Experts"
-        description="Learn about Click All Done's 25+ years of experience in laptop repair, mobile repair, and tablet repair services in Tricity. Our expert team provides professional tech repair with 1-year warranty."
+        description="Learn about Click All Done's 25+ years of experience in laptop repair, mobile repair, and tablet repair services in Tricity. Our expert team provides professional tech repair services."
         keywords="about Click All Done, tech repair experts, laptop repair Chandigarh, mobile repair Mohali, tablet repair Panchkula, professional repair service, 25 years experience"
       />
       <Header onGetStarted={handleGetStarted} />
       <HeroSection
         badge={`About ${config.site.name}`}
         title="Trusted Tech Repair"
-        subtitle="Experts Since 2014"
+        subtitle="Experts Since 2008"
         description="We've been serving the community with professional, reliable tech repair services for over a decade. Our mission is simple: get your devices working perfectly, fast."
         backgroundImage={heroBg}
       />
@@ -147,8 +143,7 @@ const About = () => {
                 <p>
                   We believe in transparency, fair pricing, and treating every
                   customer's device as if it were our own. That's why we offer
-                  free diagnostics, upfront pricing, and a comprehensive
-                  warranty on all our work.
+                  free diagnostics and upfront pricing on all our work.
                 </p>
               </div>
             </motion.div>

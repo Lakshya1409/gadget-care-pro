@@ -10,11 +10,7 @@ interface HeroProps {
 }
 
 export const Hero = ({ onGetStarted }: HeroProps) => {
-  const features = [
-    "Expert Technicians",
-    "Same-Day Service",
-    `${config.business.warranty.duration} Warranty`,
-  ];
+  const features = ["Expert Technicians", "Same-Day Service"];
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -95,7 +91,6 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             transition={{ delay: 0.3, duration: 1 }}
             className="text-4xl md:text-6xl font-bold mb-6 leading-tight"
           >
-            Professional
             <span className="text-gradient block">{config.site.tagline}</span>
           </motion.h1>
 
@@ -107,7 +102,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed"
           >
             Fast, reliable repair services for laptops, mobiles, and tablets.
-            Expert technicians, guaranteed quality.{" "}
+            Expert technicians, professional quality.{" "}
             <span className="text-primary font-semibold">
               Pick and drop service available!
             </span>

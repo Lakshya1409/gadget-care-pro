@@ -174,8 +174,6 @@ export const Footer = () => {
             <div className="flex items-center gap-6 text-sm text-background/70">
               <span>Licensed & Insured</span>
               <span>•</span>
-              <span>{config.business.warranty.duration} Warranty</span>
-              <span>•</span>
               <span>Expert Technicians</span>
             </div>
             <div className="flex items-center gap-4">
