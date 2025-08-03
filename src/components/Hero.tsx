@@ -10,7 +10,11 @@ interface HeroProps {
 }
 
 export const Hero = ({ onGetStarted }: HeroProps) => {
-  const features = ["Expert Technicians", "Same-Day Service", "High Quality Service"];
+  const features = [
+    "Expert Technicians",
+    "Same-Day Service",
+    "High Quality Service",
+  ];
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -20,9 +24,10 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
           src={heroBg}
           alt="Tech repair workshop"
           className="w-full h-full object-cover"
-          style={{ imageRendering: 'auto', backfaceVisibility: 'hidden' }}
+          style={{ imageRendering: "auto", backfaceVisibility: "hidden" }}
         />
-        {/* Removed gradient overlay for cleaner image display */}
+        {/* Black overlay for text readability */}
+        <div className="absolute inset-0 bg-black/45" />
       </div>
 
       {/* Floating Elements with Reduced Opacity */}
@@ -75,7 +80,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-lg md:text-xl text-black mb-8 max-w-2xl mx-auto leading-relaxed"
+            className="text-lg md:text-xl text-gray-100 mb-8 max-w-2xl mx-auto leading-relaxed"
           >
             Fast, reliable repair services for laptops, mobiles, and tablets.
             Expert technicians, professional quality.{" "}

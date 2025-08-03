@@ -162,7 +162,7 @@ const PickAndDrop = () => {
           </Button>
           <Button
             variant="outline"
-            className="text-base px-8 py-3"
+            className="text-base text-black px-8 py-3"
             onClick={() => {
               const serviceAreasSection =
                 document.getElementById("service-areas");

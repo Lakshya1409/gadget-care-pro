@@ -45,12 +45,13 @@ export const HeroSection = ({
             className="w-full h-full object-cover transition-opacity duration-500"
             style={{
               opacity: imageLoaded ? 1 : 0,
-              imageRendering: 'auto',
-              backfaceVisibility: 'hidden'
+              imageRendering: "auto",
+              backfaceVisibility: "hidden",
             }}
           />
         )}
-        {/* Removed gradient overlay for cleaner image display */}
+        {/* Black overlay for text readability */}
+        <div className="absolute inset-0 bg-black/50" />
       </div>
 
       <div className="relative z-10 container mx-auto px-6">
@@ -71,7 +72,7 @@ export const HeroSection = ({
               <span className="text-gradient block">{subtitle}</span>
             )}
           </h1>
-          <p className="text-xl text-blue-300/90 leading-relaxed max-w-2xl mx-auto mb-8">
+          <p className="text-xl text-white leading-relaxed max-w-2xl mx-auto mb-8">
             {description}
           </p>
           {children}
@@ -79,4 +80,4 @@ export const HeroSection = ({
       </div>
     </section>
   );
-}; 
+};
