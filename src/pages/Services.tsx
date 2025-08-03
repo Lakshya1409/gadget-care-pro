@@ -131,9 +131,10 @@ const Services = () => {
         "Book appointments that fit your schedule - early morning, evening, or weekends.",
     },
     {
-      icon: Shield,
-      title: "Same Warranty",
-      description: `All pick and drop services come with the same ${config.business.warranty.duration} warranty as in-store repairs.`,
+      icon: Phone,
+      title: "Real-Time Updates",
+      description:
+        "Stay informed with SMS and call updates throughout the repair process.",
     },
   ];
 
@@ -154,9 +155,9 @@ const Services = () => {
       description: "Most repairs completed within 24 hours",
     },
     {
-      icon: CheckCircle,
-      title: "Quality Guaranteed",
-      description: `${config.business.warranty.duration} warranty on all repairs`,
+      icon: Shield,
+      title: "Reliable Service",
+      description: "Trusted by thousands of satisfied customers",
     },
   ];
 
@@ -164,7 +165,7 @@ const Services = () => {
     <div className="min-h-screen bg-background">
       <SEO
         title="Our Services - Laptop, Mobile & Tablet Repair"
-        description="Professional laptop repair, mobile repair, and tablet repair services in Tricity. Free pick and drop service, same day repair, 1-year warranty. Expert technicians for all device brands."
+        description="Professional laptop repair, mobile repair, and tablet repair services in Tricity. Free pick and drop service, same day repair. Expert technicians for all device brands."
         keywords="laptop repair service, mobile repair service, tablet repair service, computer repair Chandigarh, phone repair Mohali, device repair Panchkula, pick and drop service, same day repair"
       />
       <Header onGetStarted={handleGetStarted} />
@@ -199,7 +200,7 @@ const Services = () => {
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               Professional repair services for all your tech devices with
-              guaranteed quality and fast turnaround times.
+              professional quality and fast turnaround times.
             </p>
           </motion.div>
 
@@ -334,12 +335,6 @@ const Services = () => {
                   <Clock className="w-5 h-5 text-primary" />
                   <span className="font-medium">
                     Flexible scheduling available
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Shield className="w-5 h-5 text-primary" />
-                  <span className="font-medium">
-                    Same warranty as in-store service
                   </span>
                 </div>
               </div>

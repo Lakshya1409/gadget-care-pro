@@ -34,7 +34,7 @@ export const Services = ({
         "Screen Replacement",
         "Keyboard Repair",
         "Hardware Upgrade",
-        "Virus Removal",
+        "Keyboard Repair",
       ],
     },
     {
@@ -46,7 +46,7 @@ export const Services = ({
         "Screen Repair",
         "Battery Replacement",
         "Water Damage",
-        "Camera Fix",
+        "Motherboard repair",
       ],
     },
     {
@@ -70,7 +70,6 @@ export const Services = ({
         "Free Pickup & Delivery",
         "At-Home Repairs",
         "Flexible Scheduling",
-        "Same Warranty",
       ],
     },
   ];
@@ -83,8 +82,8 @@ export const Services = ({
     },
     {
       icon: Shield,
-      title: `${config.business.warranty.duration} Warranty`,
-      description: config.business.warranty.description,
+      title: "Reliable Service",
+      description: "Trusted by thousands of satisfied customers",
     },
     {
       icon: Wrench,
@@ -109,7 +108,7 @@ export const Services = ({
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Professional repair services for all your tech devices with
-            guaranteed quality and fast turnaround times.
+            professional quality and fast turnaround times.
           </p>
         </motion.div>
 
@@ -220,7 +219,7 @@ export const Services = ({
                 <p className="text-lg text-muted-foreground mb-6">
                   Can't make it to our shop? No problem! Our pick and drop
                   service brings professional tech repair right to your doorstep
-                  with the same quality and warranty.
+                  with the same professional quality.
                 </p>
                 <div className="space-y-3 mb-8">
                   <div className="flex items-center gap-3">
@@ -238,10 +237,6 @@ export const Services = ({
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-primary rounded-full" />
-                    <span>
-                      Same {config.business.warranty.duration} warranty as
-                      in-store service
-                    </span>
                   </div>
                 </div>
                 <Button

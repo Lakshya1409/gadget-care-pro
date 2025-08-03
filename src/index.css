@@ -189,7 +189,7 @@
   }
 
   .btn-secondary {
-    @apply bg-white/10 backdrop-blur-sm border border-white/20 text-white px-6 py-3 rounded-lg font-medium hover:bg-white/20 transition-all duration-300;
+    @apply bg-white/10 border border-white/20 text-white px-6 py-3 rounded-lg font-medium hover:bg-white/20 transition-all duration-300;
   }
 
   .btn-pick-drop {
