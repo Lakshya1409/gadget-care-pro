@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Mail } from "lucide-react";
+import { Menu, X, Mail } from "lucide-react";
 import { config } from "@/config/site-config";
 import logo from "@/assets/site-logo.jpg";
 
@@ -99,13 +99,6 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
             </button>
             <div className="flex items-center gap-6 text-sm text-black">
               <a
-                href={`tel:${config.contact.phone}`}
-                className="flex items-center gap-2 hover:text-primary transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                <span>{config.contact.phone}</span>
-              </a>
-              <a
                 href={`mailto:${config.contact.email}`}
                 className="flex items-center gap-2 hover:text-primary transition-colors"
               >
@@ -192,13 +185,6 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               </button>
 
               <div className="space-y-2 pt-4 border-t border-border/30">
-                <a
-                  href={`tel:${config.contact.phone}`}
-                  className="flex items-center gap-2 text-sm text-black hover:text-primary transition-colors"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>{config.contact.phone}</span>
-                </a>
                 <a
                   href={`mailto:${config.contact.email}`}
                   className="flex items-center gap-2 text-sm text-black hover:text-primary transition-colors"

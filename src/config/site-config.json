@@ -5,8 +5,6 @@
     "description": "Expert repair services for laptops, mobile phones, tablets, and other electronic devices with pick and drop service available."
   },
   "contact": {
-    "phone": "+91 7009270436",
-    "whatsapp": "+91 7009270436",
     "email": "Clickalldoneindia@gmail.com",
     "businessHours": {
       "weekdays": "9:00 AM - 7:00 PM",
@@ -51,19 +49,19 @@
     "name": "Click All Done",
     "addresses": [
       {
-        "name": "Kharar Center",
+        "name": "Kharar Store",
         "address": "HLV film city road bhukhri, Kharar, Sahibzada Ajit Singh Nagar, Punjab 140301",
         "coordinates": null,
         "googleMapLink": "https://maps.google.com/?q=HLV+film+city+road+bhukhri+Kharar+Punjab"
       },
       {
-        "name": "Mohali Center",
+        "name": "Mohali Store",
         "address": "72, Sarovar Path, Phase 7, Sector 61, Sahibzada Ajit Singh Nagar, Punjab 160062",
         "coordinates": "30°42'14.7\"N 76°43'34.0\"E",
         "googleMapLink": "https://maps.google.com/?q=30.704083,76.726111"
       },
       {
-        "name": "Chandigarh Center",
+        "name": "Chandigarh Store",
         "address": "SCO 1004, Sector 22B, Sector 17, Chandigarh, 160022",
         "coordinates": "30°43'43.9\"N 76°46'54.3\"E",
         "googleMapLink": "https://maps.google.com/?q=30.728861,76.781750"

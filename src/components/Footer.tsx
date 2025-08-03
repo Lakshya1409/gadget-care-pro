@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  Phone,
   Mail,
   MapPin,
   Clock,
@@ -57,18 +56,6 @@ export const Footer = () => {
           >
             <h3 className="text-lg font-semibold mb-6">Contact Information</h3>
             <div className="space-y-4">
-              <a
-                href={`tel:${config.contact.phone}`}
-                className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-              >
-                <Phone className="w-5 h-5 text-primary" />
-                <div>
-                  <p className="font-medium">{config.contact.phone}</p>
-                  <p className="text-sm text-background/70">
-                    {config.business.stats.supportHours} Support
-                  </p>
-                </div>
-              </a>
               <a
                 href={`mailto:${config.contact.email}`}
                 className="flex items-center gap-3 hover:opacity-80 transition-opacity"

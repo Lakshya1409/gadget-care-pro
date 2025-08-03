@@ -17,7 +17,6 @@ import {
   Star,
   Users,
   MapPin,
-  Phone,
 } from "lucide-react";
 import laptopRepairImg from "@/assets/laptop-repair.jpg";
 import mobileRepairImg from "@/assets/mobile-repair.jpg";
@@ -131,10 +130,10 @@ const Services = () => {
         "Book appointments that fit your schedule - early morning, evening, or weekends.",
     },
     {
-      icon: Phone,
+      icon: Clock,
       title: "Real-Time Updates",
       description:
-        "Stay informed with SMS and call updates throughout the repair process.",
+        "Stay informed with email updates throughout the repair process.",
     },
   ];
 
@@ -447,13 +446,6 @@ const Services = () => {
               >
                 Book Repair Now
               </Button>
-              <a
-                href={`tel:${config.contact.phone}`}
-                className="inline-flex items-center justify-center px-8 py-3 rounded-lg font-medium border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
-              >
-                <Phone className="w-4 h-4 mr-2" />
-                Call Us: {config.contact.phone}
-              </a>
             </div>
           </motion.div>
         </div>

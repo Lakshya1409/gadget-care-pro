@@ -9,7 +9,6 @@ import {
   Clock,
   Shield,
   MapPin,
-  Phone,
   CheckCircle,
   Star,
   Users,

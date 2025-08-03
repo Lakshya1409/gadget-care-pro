@@ -17,8 +17,6 @@ import {
   Send,
   CheckCircle,
   Mail,
-  Phone,
-  MessageSquare,
   AlertCircle,
   Truck,
   Store,
@@ -49,7 +47,6 @@ export const ServiceForm = ({
   }, [defaultServiceType]);
   const [formData, setFormData] = useState({
     name: "",
-    contact: "",
     email: "",
     deviceType: "",
     brandModel: "",
@@ -69,18 +66,10 @@ export const ServiceForm = ({
       newErrors.name = "Name must be at least 2 characters";
     }
 
-    // Contact validation
-    if (!formData.contact.trim()) {
-      newErrors.contact = "Contact number is required";
-    } else if (
-      // eslint-disable-next-line no-useless-escape
-      !/^[\+]?[1-9][\d]{0,15}$/.test(formData.contact.replace(/\s/g, ""))
-    ) {
-      newErrors.contact = "Please enter a valid phone number";
-    }
-
-    // Email validation (optional but if provided, must be valid)
-    if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    // Email validation (required)
+    if (!formData.email.trim()) {
+      newErrors.email = "Email address is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = "Please enter a valid email address";
     }
 
@@ -182,7 +171,6 @@ export const ServiceForm = ({
       // Reset form
       setFormData({
         name: "",
-        contact: "",
         email: "",
         deviceType: "",
         brandModel: "",
@@ -291,21 +279,6 @@ export const ServiceForm = ({
 
                 <div className="space-y-3 sm:space-y-4">
                   <a
-                    href={`tel:${config.contact.phone}`}
-                    className="flex items-center gap-5 md:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
-                  >
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Phone className="size-7 md:size-4 text-primary" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-medium text-lg md:text-base">Phone</p>
-                      <p className="text-black text-base md:text-sm break-all">
-                        {config.contact.phone}
-                      </p>
-                    </div>
-                  </a>
-
-                  <a
                     href={`mailto:${config.contact.email}`}
                     className="flex items-center gap-5 md:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
                   >
@@ -316,25 +289,6 @@ export const ServiceForm = ({
                       <p className="font-medium text-lg md:text-base">Email</p>
                       <p className="text-black text-base md:text-sm break-all">
                         {config.contact.email}
-                      </p>
-                    </div>
-                  </a>
-
-                  <a
-                    href={`https://wa.me/${config.contact.whatsapp}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-5 md:gap-3 hover:opacity-80 transition-opacity p-2 rounded-lg hover:bg-white/5"
-                  >
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-success/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <MessageSquare className="size-7 md:size-4 text-success" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-medium text-lg md:text-base">
-                        WhatsApp
-                      </p>
-                      <p className="text-black text-base md:text-sm break-all">
-                        {config.contact.phone}
                       </p>
                     </div>
                   </a>
@@ -378,49 +332,27 @@ export const ServiceForm = ({
             >
               <Card className="p-8 bg-gradient-card">
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="name">Full Name *</Label>
-                      <Input
-                        id="name"
-                        value={formData.name}
-                        onChange={(e) =>
-                          handleInputChange("name", e.target.value)
-                        }
-                        placeholder="Enter your full name"
-                        className={` ${errors.name ? "border-red-500" : ""}`}
-                      />
-                      {errors.name && (
-                        <div className="flex items-center gap-1 text-red-500 text-sm">
-                          <AlertCircle className="w-3 h-3" />
-                          {errors.name}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="contact">Contact Number *</Label>
-                      <Input
-                        id="contact"
-                        type="tel"
-                        value={formData.contact}
-                        onChange={(e) =>
-                          handleInputChange("contact", e.target.value)
-                        }
-                        placeholder="Enter your phone number"
-                        className={` ${errors.contact ? "border-red-500" : ""}`}
-                      />
-                      {errors.contact && (
-                        <div className="flex items-center gap-1 text-red-500 text-sm">
-                          <AlertCircle className="w-3 h-3" />
-                          {errors.contact}
-                        </div>
-                      )}
-                    </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="name">Full Name *</Label>
+                    <Input
+                      id="name"
+                      value={formData.name}
+                      onChange={(e) =>
+                        handleInputChange("name", e.target.value)
+                      }
+                      placeholder="Enter your full name"
+                      className={` ${errors.name ? "border-red-500" : ""}`}
+                    />
+                    {errors.name && (
+                      <div className="flex items-center gap-1 text-red-500 text-sm">
+                        <AlertCircle className="w-3 h-3" />
+                        {errors.name}
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email Address (Optional)</Label>
+                    <Label htmlFor="email">Email Address *</Label>
                     <Input
                       id="email"
                       type="email"

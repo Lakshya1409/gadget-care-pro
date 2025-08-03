@@ -7,8 +7,6 @@ export interface SiteConfig {
     description: string;
   };
   contact: {
-    phone: string;
-    whatsapp: string;
     email: string;
     businessHours: {
       weekdays: string;
@@ -95,8 +93,7 @@ export const config: SiteConfig = siteConfig;
 // Helper functions to access config
 export const getSiteName = () => config.site.name;
 export const getSiteTagline = () => config.site.tagline;
-export const getContactPhone = () => config.contact.phone;
-export const getContactWhatsApp = () => config.contact.whatsapp;
+
 export const getContactEmail = () => config.contact.email;
 export const getBusinessHours = () => config.contact.businessHours;
 export const getServiceInfo = (serviceType: keyof typeof config.services) =>
