@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
 import { config } from "@/config/site-config";
+import { CallbackRequest } from "@/components/CallbackRequest";
 
 interface HeroProps {
   onGetStarted: () => void;
@@ -110,7 +111,7 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             ))}
           </motion.div>
 
-          {/* Single CTA */}
+          {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -118,17 +119,28 @@ export const Hero = ({ onGetStarted }: HeroProps) => {
             className="flex flex-col sm:flex-row gap-3 justify-center"
           >
             <Button
-              onClick={onGetStarted}
-              className="btn-hero group text-base px-8 py-3"
+              onClick={() => {
+                // Set pick and drop as default service type
+                const formElement = document.getElementById("service-form");
+                if (formElement) {
+                  formElement.scrollIntoView({ behavior: "smooth" });
+                }
+                // Trigger the form with pick and drop pre-selected
+                setTimeout(() => {
+                  const event = new CustomEvent("openServiceForm", {
+                    detail: { defaultServiceType: "pickAndDrop" },
+                  });
+                  window.dispatchEvent(event);
+                }, 500);
+              }}
+              className="btn-pick-drop text-base px-8 py-3"
             >
-              Get Free Quote
-              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              Pick and Drop Service
             </Button>
-            <Link to="/pick-and-drop">
-              <Button className="btn-pick-drop text-base px-8 py-3">
-                Pick and Drop Service
-              </Button>
-            </Link>
+            <CallbackRequest
+              variant="button"
+              className="btn-callback text-neutral-600 px-8 py-3 bg-primary-foreground hover:bg-primary/90 border-primary hover:border-primary/90 shadow-lg hover:shadow-xl transition-all duration-300"
+            />
           </motion.div>
         </motion.div>
       </div>

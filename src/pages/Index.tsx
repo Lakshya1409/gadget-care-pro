@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
@@ -41,6 +41,30 @@ const Index = () => {
   const handleCloseForm = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  // Listen for custom event from Hero component
+  useEffect(() => {
+    const handleOpenServiceForm = (event: CustomEvent) => {
+      const { defaultServiceType } = event.detail;
+      setDefaultServiceType(defaultServiceType);
+      const formElement = document.getElementById("service-form");
+      if (formElement) {
+        formElement.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    window.addEventListener(
+      "openServiceForm",
+      handleOpenServiceForm as EventListener
+    );
+
+    return () => {
+      window.removeEventListener(
+        "openServiceForm",
+        handleOpenServiceForm as EventListener
+      );
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
