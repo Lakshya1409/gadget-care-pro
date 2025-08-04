@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, Mail } from "lucide-react";
 import { config } from "@/config/site-config";
 import logo from "@/assets/site-logo.jpg";
+import { CallbackRequest } from "@/components/CallbackRequest";
 
 interface HeaderProps {
   onGetStarted: () => void;
@@ -97,6 +98,7 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
             >
               Get Quote
             </button>
+            <CallbackRequest variant="text" />
             <div className="flex items-center gap-6 text-sm text-black">
               <a
                 href={`mailto:${config.contact.email}`}
@@ -183,6 +185,12 @@ export const Header = ({ onGetStarted }: HeaderProps) => {
               >
                 Get Quote
               </button>
+              <div className="w-full">
+                <CallbackRequest
+                  variant="text"
+                  className="w-full text-left py-2"
+                />
+              </div>
 
               <div className="space-y-2 pt-4 border-t border-border/30">
                 <a

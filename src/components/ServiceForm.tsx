@@ -48,6 +48,7 @@ export const ServiceForm = ({
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    contact: "",
     deviceType: "",
     brandModel: "",
     description: "",
@@ -71,6 +72,16 @@ export const ServiceForm = ({
       newErrors.email = "Email address is required";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = "Please enter a valid email address";
+    }
+
+    // Contact validation
+    if (!formData.contact.trim()) {
+      newErrors.contact = "Contact number is required";
+    } else if (
+      // eslint-disable-next-line no-useless-escape
+      !/^[\+]?[1-9][\d]{0,15}$/.test(formData.contact.replace(/\s/g, ""))
+    ) {
+      newErrors.contact = "Please enter a valid phone number";
     }
 
     // Device type validation
@@ -172,6 +183,7 @@ export const ServiceForm = ({
       setFormData({
         name: "",
         email: "",
+        contact: "",
         deviceType: "",
         brandModel: "",
         description: "",
@@ -347,6 +359,26 @@ export const ServiceForm = ({
                       <div className="flex items-center gap-1 text-red-500 text-sm">
                         <AlertCircle className="w-3 h-3" />
                         {errors.name}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="contact">Contact Number *</Label>
+                    <Input
+                      id="contact"
+                      type="tel"
+                      value={formData.contact}
+                      onChange={(e) =>
+                        handleInputChange("contact", e.target.value)
+                      }
+                      placeholder="Enter your phone number"
+                      className={` ${errors.contact ? "border-red-500" : ""}`}
+                    />
+                    {errors.contact && (
+                      <div className="flex items-center gap-1 text-red-500 text-sm">
+                        <AlertCircle className="w-3 h-3" />
+                        {errors.contact}
                       </div>
                     )}
                   </div>
