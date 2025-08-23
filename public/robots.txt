@@ -1,8 +1,48 @@
 User-agent: *
 Allow: /
 
-# Sitemap
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /private/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Allow important pages
+Allow: /about
+Allow: /services
+Allow: /pick-and-drop
+Allow: /contact
+
+# Crawl delay for better server performance
+Crawl-delay: 1
+
+# Sitemap location
 Sitemap: https://clickalldone.com/sitemap.xml
 
-# Crawl-delay
+# Additional sitemaps for specific content types
+Sitemap: https://clickalldone.com/sitemap-services.xml
+Sitemap: https://clickalldone.com/sitemap-locations.xml
+
+# Google specific directives
+User-agent: Googlebot
+Allow: /
 Crawl-delay: 1
+
+# Bing specific directives
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /

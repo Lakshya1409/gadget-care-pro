@@ -143,6 +143,8 @@ const PickAndDrop = () => {
         title="Pick and Drop Service - Free Home Pickup & Delivery"
         description="Free pick and drop service for laptop repair, mobile repair, and tablet repair in Tricity. We come to you! Available in Chandigarh, Mohali, Panchkula with same day repair."
         keywords="pick and drop service, home pickup repair, mobile repair at home, laptop repair pickup, tablet repair delivery, free pickup service, repair at doorstep, Tricity repair service"
+        section="pick-and-drop"
+        tags={["pick and drop service", "home pickup repair", "mobile repair at home", "laptop repair pickup", "tablet repair delivery", "free pickup service", "repair at doorstep"]}
       />
       <Header onGetStarted={handleGetStarted} />
       <HeroSection
