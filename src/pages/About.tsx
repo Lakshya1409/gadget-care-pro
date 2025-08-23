@@ -77,6 +77,8 @@ const About = () => {
         title="About Us - Trusted Tech Repair Experts"
         description="Learn about Click All Done's 25+ years of experience in laptop repair, mobile repair, and tablet repair services in Tricity. Our expert team provides professional tech repair services."
         keywords="about Click All Done, tech repair experts, laptop repair Chandigarh, mobile repair Mohali, tablet repair Panchkula, professional repair service, 25 years experience"
+        section="about"
+        tags={["about us", "tech repair experts", "laptop repair", "mobile repair", "tablet repair", "professional repair service", "25 years experience"]}
       />
       <Header onGetStarted={handleGetStarted} />
       <HeroSection

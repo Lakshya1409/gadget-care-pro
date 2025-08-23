@@ -166,6 +166,8 @@ const Services = () => {
         title="Our Services - Laptop, Mobile & Tablet Repair"
         description="Professional laptop repair, mobile repair, and tablet repair services in Tricity. Free pick and drop service, same day repair. Expert technicians for all device brands."
         keywords="laptop repair service, mobile repair service, tablet repair service, computer repair Chandigarh, phone repair Mohali, device repair Panchkula, pick and drop service, same day repair"
+        section="services"
+        tags={["laptop repair", "mobile repair", "tablet repair", "device repair", "computer repair", "phone repair", "pick and drop service", "same day repair"]}
       />
       <Header onGetStarted={handleGetStarted} />
       <HeroSection
@@ -213,9 +215,8 @@ const Services = () => {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
               >
                 <Card
-                  className={`card-service group cursor-pointer h-full relative ${
-                    service.popular ? "ring-2 ring-primary" : ""
-                  }`}
+                  className={`card-service group cursor-pointer h-full relative ${service.popular ? "ring-2 ring-primary" : ""
+                    }`}
                 >
                   {service.popular && (
                     <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-primary-foreground">
