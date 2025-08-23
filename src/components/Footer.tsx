@@ -95,17 +95,22 @@ export const Footer = () => {
                   href={center.googleMapLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 hover:opacity-80 transition-opacity"
+                  className="flex items-start gap-3 hover:opacity-80 transition-opacity group"
                 >
-                  <MapPin className="w-5 h-5 text-success mt-0.5" />
-                  <div>
-                    <p className="font-medium text-sm">{center.name}</p>
-                    <p className="text-xs text-background/70 leading-relaxed">
+                  <div className="flex-shrink-0 w-5 h-5">
+                    <MapPin className="w-5 h-5 text-success" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-sm text-background group-hover:text-background/90 transition-colors">
+                      {center.name}
+                    </p>
+                    <p className="text-xs text-background/70 leading-relaxed mt-1">
                       {center.address}
                     </p>
                     {center.coordinates && (
-                      <p className="text-xs text-background/60 mt-1">
-                        📍 {center.coordinates}
+                      <p className="text-xs text-background/60 mt-2 flex items-center gap-1">
+                        <span className="text-red-400">📍</span>
+                        <span>{center.coordinates}</span>
                       </p>
                     )}
                   </div>

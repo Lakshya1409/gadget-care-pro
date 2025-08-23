@@ -65,6 +65,12 @@
         "address": "SCO 1004, Sector 22B, Sector 17, Chandigarh, 160022",
         "coordinates": "30°43'43.9\"N 76°46'54.3\"E",
         "googleMapLink": "https://maps.google.com/?q=30.728861,76.781750"
+      },
+      {
+        "name": "Sharjah Store",
+        "address": "Mobile Round About - Shop 7 Barakah - Building 6 Al Estiqlal Square - near Dar Farahat Restaurant - Sharjah - United Arab Emirates",
+        "coordinates": "25°20'00.0\"N 55°23'00.0\"E",
+        "googleMapLink": "https://maps.google.com/?q=Mobile+Round+About+Shop+7+Barakah+Building+6+Al+Estiqlal+Square+near+Dar+Farahat+Restaurant+Sharjah+United+Arab+Emirates"
       }
     ],
     "city": "Tricity",
@@ -77,7 +83,9 @@
       "Panchkula",
       "Kharar",
       "Zirakpur",
-      "Kurali"
+      "Kurali",
+      "Dubai",
+      "Sharjah"
     ],
     "tricityDescription": "Chandigarh, Mohali, and Panchkula are collectively known as the Tricity. This term refers to the three cities that form a cohesive urban area, sharing resources, infrastructure, and economic activities."
   },
