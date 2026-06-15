@@ -5,7 +5,7 @@
     "description": "Expert repair services for laptops, mobile phones, tablets, and other electronic devices with pick and drop service available."
   },
   "contact": {
-    "email": "Clickalldoneindia@gmail.com",
+    "email": "clickalldone@gmail.com",
     "businessHours": {
       "weekdays": "9:00 AM - 7:00 PM",
       "saturday": "10:00 AM - 6:00 PM",
@@ -41,8 +41,8 @@
   },
   "email": {
     "service": "gmail",
-    "from": "Clickalldoneindia@gmail.com",
-    "to": "Clickalldoneindia@gmail.com",
+    "from": "clickalldone@gmail.com",
+    "to": "clickalldone@gmail.com",
     "subject": "New Service Request - {{deviceType}}"
   },
   "location": {
